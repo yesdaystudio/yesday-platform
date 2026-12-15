@@ -72,7 +72,7 @@ const PACKAGES = [
       'Manažment ubytovania – požiadavky, hotely, izby a poznámky',
       'Prehľad dopravy a komunikácie s hosťami',
       'Voliteľné personalizované QR kartičky pre hostí, páry alebo rodiny',
-      'Galéria po svadbe',
+      'Prepojenie na vlastnú fotogalériu po svadbe',
     ],
     featured: true,
   },

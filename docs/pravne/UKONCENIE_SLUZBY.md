@@ -43,3 +43,7 @@ Samostatné stiahnutie funkčného svadobného webu na pamiatku nie je požadova
 ## Čo toto rozhodnutie nevyriešilo
 
 Skoršiu retenciu alergií/RSVP, zrušenie svadby, prípadné predĺženie nad rámec presunu termínu, maximálny predstih nákupu, účtovné lehoty, provider logy a zálohy. Neinterpretovať 12 mesiacov ako právny dôvod uchovávať všetky údaje hostí počas celej doby.
+
+## Zmena modelu galérie – 15. 12. 2026
+
+Na žiadosť majiteľky sa nové fotografie neukladajú v YesDay. Pár vloží odkaz na vlastný externý album. Uvedené lehoty dostupnosti platia pre web a jeho odkaz, nie pre fotografie u externého poskytovateľa. Skrytie či výmaz odkazu neruší externý album. Predchádzajúce úlohy exportu a zálohovania nových fotografií v YesDay sú tým nahradené; kontrola prípadných historických súborov zostáva samostatnou úlohou.

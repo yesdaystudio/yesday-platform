@@ -1,5 +1,6 @@
 import ChloeDecorations from './ChloeDecorations'
 import WeddingGallery from './WeddingGallery'
+import {hasPublishedGallery} from '../lib/galleryRules.mjs'
 import { getDesignCustomization, getWeddingHeroFonts } from '../lib/designCustomization'
 import { buildGoogleCalendarUrl } from '../lib/googleCalendar'
 import { buildGoogleMapsSearchUrl } from '../lib/googleMaps'
@@ -51,6 +52,7 @@ export default function AlternativeWeddingWebsite({
   invitationRecipient = null,
   gallery = null,
 }) {
+  const showGalleryLink=hasPublishedGallery(gallery)
   const theme = THEMES[variant] || THEMES.botanique
   const customization = getDesignCustomization(variant, project)
   const heroFonts = getWeddingHeroFonts(variant, project)
@@ -78,7 +80,7 @@ export default function AlternativeWeddingWebsite({
         <a href="#top" className="signatureWedding__brand">{firstPartner} {secondPartner ? `& ${secondPartner}` : ''}</a>
         {variant === 'botanique' ? (
           <>
-            <nav className="botaniqueHeroNav" aria-label={`${theme.label} wedding navigation`}>
+            <nav className="botaniqueHeroNav" aria-label={`${theme.label} wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
               <a href="#pribeh">Náš príbeh</a>
               <a href="#detaily">Detaily</a>
               <a href={rsvpHref}>RSVP</a>
@@ -86,7 +88,7 @@ export default function AlternativeWeddingWebsite({
             </nav>
             <details className="botaniqueHeroMobileNav">
               <summary aria-label="Otvoriť menu"><span /><span /><span /></summary>
-              <nav aria-label={`${theme.label} mobile wedding navigation`}>
+              <nav aria-label={`${theme.label} mobile wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
                 <a href="#pribeh">Náš príbeh</a>
                 <a href="#detaily">Detaily</a>
                 <a href={rsvpHref}>Potvrdiť účasť</a>
@@ -95,7 +97,7 @@ export default function AlternativeWeddingWebsite({
           </>
         ) : variant === 'penelope' ? (
           <>
-            <nav className="penelopeHeroNav" aria-label={`${theme.label} wedding navigation`}>
+            <nav className="penelopeHeroNav" aria-label={`${theme.label} wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
               <a href="#pribeh">Náš príbeh</a>
               <a href="#detaily">Detaily</a>
               <a href="#program">Program</a>
@@ -103,7 +105,7 @@ export default function AlternativeWeddingWebsite({
             </nav>
             <details className="penelopeHeroMobileNav">
               <summary aria-label="Otvoriť menu"><span /><span /><span /></summary>
-              <nav aria-label={`${theme.label} mobile wedding navigation`}>
+              <nav aria-label={`${theme.label} mobile wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
                 <a href="#pribeh">Náš príbeh</a>
                 <a href="#detaily">Detaily</a>
                 <a href="#program">Program</a>
@@ -113,7 +115,7 @@ export default function AlternativeWeddingWebsite({
           </>
         ) : variant === 'provence' ? (
           <>
-            <nav className="provenceHeroNav" aria-label={`${theme.label} wedding navigation`}>
+            <nav className="provenceHeroNav" aria-label={`${theme.label} wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
               <a href="#pribeh">Náš príbeh</a>
               <a href="#detaily">Miesta</a>
               <a href="#program">Program</a>
@@ -121,7 +123,7 @@ export default function AlternativeWeddingWebsite({
             </nav>
             <details className="provenceHeroMobileNav">
               <summary aria-label="Otvoriť menu"><span /><span /><span /></summary>
-              <nav aria-label={`${theme.label} mobile wedding navigation`}>
+              <nav aria-label={`${theme.label} mobile wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
                 <a href="#pribeh">Náš príbeh</a>
                 <a href="#detaily">Miesta</a>
                 <a href="#program">Program</a>
@@ -131,17 +133,17 @@ export default function AlternativeWeddingWebsite({
           </>
         ) : variant === 'riviera' ? (
           <>
-            <nav className="rivieraHeroNav" aria-label="Svadobná navigácia">
+            <nav className="rivieraHeroNav" aria-label="Svadobná navigácia">{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
               <a href="#pribeh">Náš príbeh</a><a href="#detaily">Miesta</a><a href="#program">Program</a><a className="rivieraHeroNav__rsvp" href={rsvpHref}>Potvrdiť účasť</a>
             </nav>
             <details className="rivieraMobileNav">
               <summary aria-label="Otvoriť menu"><span /><span /><span /></summary>
-              <nav aria-label="Mobilná svadobná navigácia"><a href="#pribeh">Náš príbeh</a><a href="#detaily">Miesta</a><a href="#program">Program</a><a href={rsvpHref}>Potvrdiť účasť</a></nav>
+              <nav aria-label="Mobilná svadobná navigácia">{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}<a href="#pribeh">Náš príbeh</a><a href="#detaily">Miesta</a><a href="#program">Program</a><a href={rsvpHref}>Potvrdiť účasť</a></nav>
             </details>
           </>
         ) : variant === 'lavande' || variant === 'veno' || variant === 'cathedral' ? (
           <>
-            <nav className="lavandeHeroNav" aria-label={`${theme.label} wedding navigation`}>
+            <nav className="lavandeHeroNav" aria-label={`${theme.label} wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
               <a href="#pribeh">Náš príbeh</a>
               <a href="#detaily">Miesta</a>
               <a href="#program">Program</a>
@@ -149,7 +151,7 @@ export default function AlternativeWeddingWebsite({
             </nav>
             <details className="lavandeHeroMobileNav">
               <summary aria-label="Otvoriť menu"><span /><span /><span /></summary>
-              <nav aria-label={`${theme.label} mobile wedding navigation`}>
+              <nav aria-label={`${theme.label} mobile wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
                 <a href="#pribeh">Náš príbeh</a>
                 <a href="#detaily">Miesta</a>
                 <a href="#program">Program</a>
@@ -158,7 +160,7 @@ export default function AlternativeWeddingWebsite({
             </details>
           </>
         ) : (
-          <nav aria-label={`${theme.label} wedding navigation`}>
+          <nav aria-label={`${theme.label} wedding navigation`}>{showGalleryLink ? <a href="#galeria">Fotogaléria</a> : null}
             <a href="#pribeh">Príbeh</a>
             <a href="#program">Program</a>
             <a href={rsvpHref}>RSVP</a>

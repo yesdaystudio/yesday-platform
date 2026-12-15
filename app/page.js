@@ -368,7 +368,7 @@ function Questions() {
     ['Dostaneme aj vytlačené pozvánky?', 'Balík obsahuje digitálne tlačoviny na stiahnutie. Fyzická tlač ani doručenie nie sú zahrnuté. Pozvánku a kartičky si môžete dať vytlačiť vo vybranej tlačiarni.'],
     ['Musia sa hostia registrovať?', 'Nie. Otvoria svadobný web cez odkaz alebo QR kód a vyplnia odpoveď. Klientsky účet používate vy, aby ste mali svoje svadobné údaje a odpovede prehľadne spolu.'],
     ['Čo ak niekto nepoužíva QR kódy?', 'Na svadobný web sa dostane aj cez bežný odkaz. QR kód je len jednoduchá cesta z papierovej kartičky do mobilu.'],
-    ['Ktorý balík si vybrať?', 'Essential je základ so zladeným webom, pozvánkou, QR kartičkou a prehľadom účasti. Signature zvoľte, ak riešite aj ubytovanie, dopravu, osobné QR pozvánky a galériu. Atelier je na individuálnu tvorbu podľa dohody.'],
+    ['Ktorý balík si vybrať?', 'Essential je základ so zladeným webom, pozvánkou, QR kartičkou a prehľadom účasti. Signature zvoľte, ak riešite aj ubytovanie, dopravu, osobné QR pozvánky a odkaz na vlastnú fotogalériu. Atelier je na individuálnu tvorbu podľa dohody.'],
   ]
   return <section id="otazky" className={styles.section}><div className={styles.faq}><p className={styles.eyebrow}>Ešte pred výberom</p><h2 className={styles.heading}>Možno vám práve napadlo…</h2>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
 }

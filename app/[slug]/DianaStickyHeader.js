@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anton' }) {
+export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anton', showGallery=false }) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -27,6 +27,7 @@ export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anto
           {coupleName}
         </a>
         <nav className="dianaStickyHeader__nav" aria-label="Diana wedding navigation">
+          {showGallery ? <a href="#galeria">Fotogaléria</a> : null}
           <a href="#info">O nás</a>
           <a href="#program">Program</a>
           <a href={rsvpHref}>RSVP</a>
@@ -100,6 +101,11 @@ export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anto
         }
 
         .dianaStickyHeader__name {
+          min-width: 0;
+          max-width: 45%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
           font-family: inherit;
           font-size: 26px;
           line-height: 1;
@@ -108,6 +114,7 @@ export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anto
         }
 
         .dianaStickyHeader__nav {
+          flex-shrink: 0;
           display: flex;
           align-items: center;
           gap: 18px;
@@ -129,10 +136,16 @@ export default function DianaStickyHeader({ rsvpHref, coupleName = 'Diana a Anto
           }
 
           .dianaStickyHeader__name {
+          min-width: 0;
+          max-width: 45%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
             font-size: 20px;
           }
 
           .dianaStickyHeader__nav {
+          flex-shrink: 0;
             gap: 12px;
             font-size: 9px;
             letter-spacing: 0.11em;

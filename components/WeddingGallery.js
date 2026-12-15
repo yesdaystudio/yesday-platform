@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import styles from './WeddingGallery.module.css'
+import {hasPublishedGallery,normalizeGalleryUrl} from '../lib/galleryRules.mjs'
 
 export default function WeddingGallery({ gallery }) {
   const [index, setIndex] = useState(0)
@@ -19,7 +20,14 @@ export default function WeddingGallery({ gallery }) {
     return () => { node.removeEventListener('close', restore); document.body.style.overflow = previous }
   }, [])
 
-  if (!gallery?.published || !photos.length) return null
+  if (!hasPublishedGallery(gallery)) return null
+  if(gallery.source==='external') return <section id="galeria" className={styles.gallery} aria-labelledby="wedding-gallery-title">
+    <p className={styles.eyebrow}>Spomienky na náš deň</p>
+    <h2 id="wedding-gallery-title">{gallery.title || 'Svadobná fotogaléria'}</h2>
+    {gallery.introduction ? <p className={styles.introduction}>{gallery.introduction}</p> : null}
+    <a className={styles.albumButton} href={normalizeGalleryUrl(gallery.externalUrl)} target="_blank" rel="noopener noreferrer">Pozrieť svadobnú galériu <span aria-hidden="true">↗</span></a>
+    <p className={styles.albumHint}>Album sa otvorí v novom okne.</p>
+  </section>
   const current = photos[index]
 
   function open(photoIndex, event) {

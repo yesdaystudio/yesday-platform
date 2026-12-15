@@ -14,7 +14,7 @@ YesDay poskytuje svadobný web, editor, správu odpovedí hostí a digitálne tl
 
 Essential a Signature obsahujú editor na vlastné úpravy a pomoc s jeho používaním. Texty, mená a detaily si upravujete sami. Individuálne písanie textov a grafická tvorba pracovníkom YesDay sa dohodnú osobitne v Atelieri. Pomoc pri používaní nenahrádza nároky pri funkčných vadách.
 
-Signature a Atelier navyše zahŕňajú funkcie ubytovania, personalizovaných QR pozvánok a galérie. Galéria pojme najviac 100 webových fotografií; spracovaná fotografia má najviac 2 MB. Originály si uchovávajte osobitne.
+Signature a Atelier navyše zahŕňajú funkcie ubytovania, personalizovaných QR pozvánok a prepojenia na vlastný fotografický album. Pár nahráva fotografie do vlastného úložiska a do YesDay vloží zdieľaný HTTPS odkaz. YesDay fotografie z albumu neukladá, neprenáša ani nezálohuje. Nastavenie zdieľania, dostupnosť, prípadné poplatky a zálohovanie externého albumu spravuje pár u svojho poskytovateľa.
 
 Pred objednaním vidíte konkrétny rozsah a konečnú cenu balíka. Aktuálny pracovný cenník: Essential 129 €, Signature 249 €, Atelier od 449 €. [DOPLNIŤ daňové vyjadrenie a potvrdiť konečné spotrebiteľské ceny.] Cena Atelieru a termín dodania sa dohodnú pred záväznou objednávkou.
 
@@ -26,9 +26,9 @@ Prístup dostanete [DOPLNIŤ overený spôsob a termín]. Používanie vyžaduje
 
 ## 4. Trvanie a zmena termínu
 
-Svadobný web a galéria v balíkoch, ktoré ju obsahujú, majú zostať dostupné 12 mesiacov po dátume svadby. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať 12 mesiacov od nového dátumu. Podľa nového termínu sa prepočítajú aj upozornenia pred skončením a následná 30-dňová lehota na stiahnutie obsahu. Dostupnosť trvá do konca výročného dňa v časovej zóne Europe/Bratislava; pri svadbe 29. februára pripadne výročie v nepriestupnom roku na 28. februára. [DOPLNIŤ začiatok služby, maximálne trvanie pred svadbou a zrušenie svadby.] Nejde o automaticky obnovované predplatné; prípadné predĺženie musí byť osobitne dohodnuté.
+Svadobný web a odkaz na externý album v balíkoch, ktoré ju obsahujú, majú zostať dostupné 12 mesiacov po dátume svadby. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a odkazu na externý album sa bude počítať 12 mesiacov od nového dátumu. Podľa nového termínu sa prepočítajú aj upozornenia pred skončením a následná 30-dňová lehota na stiahnutie obsahu. Dostupnosť trvá do konca výročného dňa v časovej zóne Europe/Bratislava; pri svadbe 29. februára pripadne výročie v nepriestupnom roku na 28. februára. [DOPLNIŤ začiatok služby, maximálne trvanie pred svadbou a zrušenie svadby.] Nejde o automaticky obnovované predplatné; prípadné predĺženie musí byť osobitne dohodnuté.
 
-Na skončenie vás upozorníme 30 a 7 dní vopred. Po vypnutí verejného webu a galérie zostane obsah ešte 30 dní na stiahnutie v súkromnej klientskej zóne. Potom svadobný obsah vymažeme. [DOPLNIŤ presný rozsah exportu a dobehnutie výmazu v zálohách.] **Interné: prepočet termínov je nasadený; odosielanie upozornení, vypnutie, úplný archív a výmaz ešte nie sú implementované. Nevydávať celý tento odsek za fungujúcu službu.**
+Na skončenie vás upozorníme 30 a 7 dní vopred. Po vypnutí verejného webu a odkazu na externý album zostane obsah ešte 30 dní na stiahnutie v súkromnej klientskej zóne. Potom svadobný obsah vymažeme. [DOPLNIŤ presný rozsah exportu a dobehnutie výmazu v zálohách.] **Interné: prepočet termínov je nasadený; odosielanie upozornení, vypnutie, úplný archív a výmaz ešte nie sú implementované. Nevydávať celý tento odsek za fungujúcu službu.**
 
 ## 5. Obsah, prístupy a fotografie
 
@@ -36,7 +36,7 @@ Za správnosť zadaných mien, dátumov a textov zodpovedáte vy. Pred fyzickou 
 
 Nahrávajte iba obsah, ktorý smiete použiť a zverejniť. Pri fotografiách overte aj oprávnenie od fotografa a ochranu súkromia zachytených osôb. YesDay nepoužije vašu svadbu ani fotografie na propagáciu bez osobitného oprávnenia.
 
-Svadobný web je dostupný ľuďom s odkazom; nie je chránený PIN-om. Odkazy sa môžu ďalej zdieľať. Osobné pozvánky nezverejňujte verejne: držiteľ odkazu môže otvoriť príslušnú pozvánku a upraviť jej odpoveď. Po skrytí galérie môžu už vydané odkazy na fotografie dočasne fungovať; stiahnuté kópie nemožno odvolať.
+Svadobný web je dostupný ľuďom s odkazom; nie je chránený PIN-om. Odkazy sa môžu ďalej zdieľať. Osobné pozvánky nezverejňujte verejne: držiteľ odkazu môže otvoriť príslušnú pozvánku a upraviť jej odpoveď. Skrytie odkazu v YesDay nemení prístup k externému albumu. Zdieľanie albumu musíte vypnúť u jeho poskytovateľa; stiahnuté kópie nemožno odvolať.
 
 [DOPLNIŤ rozsah licencie k dizajnu a výstupom po kontrole zdrojových licencií, práva po skončení služby a zákaz ďalšieho predaja šablóny. Neprisľubovať výhradné autorské práva zákazníkovi.]
 

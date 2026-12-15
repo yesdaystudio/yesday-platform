@@ -81,30 +81,30 @@ test('unknown photos and stale reorder do not perform storage changes', async ()
   assert.equal(mutations.length, 0)
 })
 
-test('uploads reject disguised SVG before touching storage', async () => {
-  const { call } = setup()
-  const body = new FormData()
-  body.append('photo', new Blob(['<svg/>'], { type: 'image/jpeg' }), 'photo.jpg')
-  const response = await call('POST', body)
-  assert.equal(response.status, 400)
-  assert.equal(response.headers.get('Cache-Control'), 'no-store')
+test('photo uploads are disabled without reading or storing image content', async () => {
+  const { call,mutations,storageCalls }=setup()
+  for(const bytes of [new TextEncoder().encode('<svg/>'),new Uint8Array([255,216,255,224])]) {
+    const body=new FormData()
+    body.append('photo',new Blob([bytes],{type:'image/jpeg'}),'photo.jpg')
+    const response=await call('POST',body)
+    assert.equal(response.status,410)
+    assert.equal(response.headers.get('Cache-Control'),'no-store')
+  }
+  assert.equal(mutations.length,0)
+  assert.equal(storageCalls.length,0)
 })
 
-test('accepted upload is stored under the authorized project with a server generated ID', async () => {
-  const { call, mutations, storageCalls } = setup()
-  const body = new FormData()
-  body.append('photo', new Blob([new Uint8Array([255, 216, 255, 224])], { type: 'image/jpeg' }), '../../foreign.jpg')
-  assert.equal((await call('POST', body)).status, 200)
-  assert.deepEqual(storageCalls, [['upload', 'project-a/photo-a.jpg']])
-  const photo = mutations.find(item => item.operation === 'insert').payload
-  assert.equal(photo.project_id, 'project-a')
-  assert.equal(photo.storage_path, 'project-a/photo-a.jpg')
+test('publishing an album requires a safe HTTPS URL',async()=>{
+  const {call,mutations}=setup()
+  for(const externalUrl of ['', 'javascript:alert(1)','http://photos.google.com/','https://user:secret@example.com/',false,17]) {
+    assert.equal((await call('POST',{action:'settings',published:true,externalUrl})).status,400)
+  }
+  assert.equal(mutations.length,0)
 })
 
-test('database quota failure removes the uploaded object and returns an actionable error', async () => {
-  const { call, storageCalls } = setup({}, { insertError: { code: '23514' } })
-  const body = new FormData()
-  body.append('photo', new Blob([new Uint8Array([255, 216, 255, 224])], { type: 'image/jpeg' }), 'photo.jpg')
-  assert.equal((await call('POST', body)).status, 409)
-  assert.deepEqual(storageCalls, [['upload', 'project-a/photo-a.jpg'], ['remove', 'project-a/photo-a.jpg']])
+test('external album settings keep only the chosen presentation fields',async()=>{
+  const {call,mutations,storageCalls}=setup()
+  assert.equal((await call('POST',{action:'settings',published:true,title:'Náš deň',introduction:'Ďakujeme.',externalUrl:'  https://photos.app.goo.gl/example  ',project_id:'foreign',source:'hosted',photos:['private']})).status,200)
+  assert.deepEqual(mutations[0].payload,{project_id:'project-a',title:'Náš deň',introduction:'Ďakujeme.',published:true,source:'external',external_url:'https://photos.app.goo.gl/example'})
+  assert.equal(storageCalls.length,0)
 })

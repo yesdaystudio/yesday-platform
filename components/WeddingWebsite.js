@@ -4,6 +4,7 @@ import { buildGoogleMapsSearchUrl } from '../lib/googleMaps'
 import DianaStickyHeader from '../app/[slug]/DianaStickyHeader'
 import AlternativeWeddingWebsite from './AlternativeWeddingWebsite'
 import WeddingGallery from './WeddingGallery'
+import {hasPublishedGallery} from '../lib/galleryRules.mjs'
 import { getVisibleMenuSections, serializeMenuSections } from '../lib/menuSections.mjs'
 import { getWeddingHeroFonts } from '../lib/designCustomization'
 
@@ -54,7 +55,7 @@ export default function WeddingWebsite({ project, websiteContent = {}, scheduleI
 
   return (
     <main style={{ ...pageStyle, ...themeStyles.page, ...colorTheme.page }}>
-      {isDianaHero ? <DianaStickyHeader rsvpHref={rsvpHref} coupleName={project.couple_display_name} /> : null}
+      {isDianaHero ? <DianaStickyHeader rsvpHref={rsvpHref} coupleName={project.couple_display_name} showGallery={hasPublishedGallery(gallery)} /> : null}
       <section style={{ ...heroSectionStyle, ...themeStyles.heroSection }}>
         <div style={{ ...heroCardStyle, ...themeStyles.heroCard, ...(isDianaHero ? {} : colorTheme.heroCard) }}>
           {isDianaHero ? (

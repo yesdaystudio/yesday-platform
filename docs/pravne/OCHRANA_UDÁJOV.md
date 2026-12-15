@@ -27,13 +27,13 @@ Informácia o alergii môže byť údajom o zdraví. Pred spustením [POSÚDIŤ 
 
 ## Kto údaje uvidí
 
-Odpovede hostí sprístupňujeme príslušnému majiteľovi projektu a oprávneným pracovníkom v potrebnom rozsahu. Verejný web obsahuje zverejnený obsah, nie zoznam RSVP ani platobné údaje. Publikovanú galériu môžu vidieť návštevníci s odkazom.
+Odpovede hostí sprístupňujeme príslušnému majiteľovi projektu a oprávneným pracovníkom v potrebnom rozsahu. Verejný web obsahuje zverejnený obsah, nie zoznam RSVP ani platobné údaje. YesDay uchováva odkaz na externý album, jeho názov a sprievodný text. Fotografie externého albumu do YesDay nenahrávame. Po otvorení odkazu návštevník prechádza k poskytovateľovi albumu; dostupnosť a zdieľanie nastavuje pár.
 
 Dodávatelia technicky zabezpečujú hosting (Vercel), účty/databázu/úložisko (Supabase), platby (Stripe) a transakčné e-maily (Resend). [DOPLNIŤ konkrétne zmluvné subjekty, ich roly, DPA, krajiny spracúvania a prípadné právne záruky prenosov mimo EHP.] Umiestnenie hlavnej databázy v EÚ samo osebe nepreukazuje neprítomnosť ďalších prenosov. Bežné kartové údaje sa zadávajú do platobného rozhrania Stripe.
 
 ## Ako dlho údaje zostávajú
 
-Dostupnosť webu a galérie má trvať 12 mesiacov po svadbe. To nie je univerzálna lehota uchovávania všetkých údajov. Pred zverejnením doplniť a technicky zaviesť:
+Dostupnosť webu a odkazu na externý album má trvať 12 mesiacov po svadbe. To nie je univerzálna lehota uchovávania všetkých údajov. Pred zverejnením doplniť a technicky zaviesť:
 
 | Skupina | Otvorená lehota/pravidlo |
 | --- | --- |
