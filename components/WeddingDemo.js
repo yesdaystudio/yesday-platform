@@ -1,5 +1,6 @@
 'use client'
 
+import {trackMarketing,ANALYTICS_READY_EVENT} from '../lib/analyticsClient.mjs'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import QRCode from 'qrcode'
@@ -69,6 +70,12 @@ export default function WeddingDemo({ initialValues }) {
     generateQr().catch(() => { if (active) { setWebsiteUrl(''); setQrDataUrl(''); setQrError('QR kód sa nepodarilo vytvoriť. Skúste skrátiť texty ukážky.') } })
     return () => { active = false }
   }, [origin, demoData])
+
+  useEffect(()=>{
+    const opened=()=>trackMarketing('demo_section_opened',{design:project.design_family,tab})
+    opened();window.addEventListener(ANALYTICS_READY_EVENT,opened)
+    return ()=>window.removeEventListener(ANALYTICS_READY_EVENT,opened)
+  },[project.design_family,tab])
 
   function reset() {
     const defaults = { ...DEMO_DEFAULTS, design: project.design_family, font: project.design_font_variant, ink: project.design_text_color }; setValues(defaults); setDemoData(createDemoState(defaults)); setResponses(DEMO_RESPONSES); setNotice('Ukážka bola obnovená.'); setTab('web')

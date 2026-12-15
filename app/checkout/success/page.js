@@ -1,3 +1,4 @@
+import MarketingAnalyticsBoundary from '../../../components/MarketingAnalyticsBoundary'
 import CheckoutSuccessStatus from './CheckoutSuccessStatus'
 
 export default async function CheckoutSuccessPage({ searchParams }) {
@@ -6,6 +7,7 @@ export default async function CheckoutSuccessPage({ searchParams }) {
 
   return (
     <div style={pageStyle}>
+      <MarketingAnalyticsBoundary />
       <div style={cardStyle}>
         <p style={labelStyle}>Objednávka YesDay</p>
         <h1 style={headingStyle}>Ďakujeme!</h1>

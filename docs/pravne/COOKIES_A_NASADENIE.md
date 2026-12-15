@@ -8,7 +8,7 @@ Na fungovanie prihlásenia a dokončenie vašich úkonov využívame technické 
 
 [DOPLNIŤ presný inventár: názov/kľúč, doména, poskytovateľ, účel, umiestnenie, doba a právne posúdenie. Overiť v čistom prehliadači homepage, demo, login, editor, RSVP a Stripe checkout vrátane network požiadaviek. Repo kontrola sama nestačí.]
 
-Analytické ani reklamné sledovanie nie je plánovanou súčasťou tohto návrhu. Ak sa zavedie, musí sa osobitne vyhodnotiť, transparentne opísať a prípadne zablokovať do platného súhlasu. Nepridávať iba dekoratívny banner „súhlasím so všetkým“. Pravidlá sa týkajú aj iných úložísk než cookies.
+Analytika predajného webu bola následne pripravená, ale zostáva vypnutá do nastavenia účtu, informovania a právnej revízie. Reklamné pixely nie sú súčasťou implementácie. Ak sa zavedie, musí sa osobitne vyhodnotiť, transparentne opísať a prípadne zablokovať do platného súhlasu. Nepridávať iba dekoratívny banner „súhlasím so všetkým“. Pravidlá sa týkajú aj iných úložísk než cookies.
 
 ## Umiestnenie informácií
 
@@ -29,3 +29,7 @@ Samostatne ostáva vyhodnotenie historického prístupu k databáze opísané v 
 ## Podmienky zverejnenia
 
 Všetky blokujúce značky v textoch odstránené po vecnom rozhodnutí a právnej kontrole; údaje predajcu overené; text zodpovedá fungujúcemu produktu; povinné funkcie implementované a overené; dokumenty majú verziu a účinnosť. Dovtedy online predaj neotvárať.
+
+## Pripravená voliteľná analytika – stále neaktívna
+
+Pozri [MERANIE_PREDAJA.md](../MERANIE_PREDAJA.md). Technický návrh používa localStorage yesday:marketing-consent:v1, rovnocenné povolenie/odmietnutie, odvolanie a 180-dňovú platnosť voľby. Po povolení ide o pseudonymné údaje, nie automaticky anonymné údaje mimo GDPR. Prvostranné prepojenie na nákup sa po odvolaní odstráni; už poslané udalosti u poskytovateľa vyžadujú samostatne určený postup/retenciu. Pred aktiváciou doplniť konkrétneho dodávateľa, rozsah, účel, právny základ, lehoty a spôsob práv. Neoznačovať tento pracovný text za hotovú cookie politiku.

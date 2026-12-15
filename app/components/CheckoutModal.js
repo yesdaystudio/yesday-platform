@@ -1,6 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import {trackMarketing,analyticsConsentToken,ANALYTICS_READY_EVENT} from '../../lib/analyticsClient.mjs'
 import FormHoneypot from '../../components/FormHoneypot'
 import { getFormRequestKey } from '../../lib/formRequestKey.mjs'
 import Image from 'next/image'
@@ -28,16 +29,24 @@ export default function CheckoutModal({ packageName, packageType, packagePrice, 
   const [error, setError] = useState('')
   const design = DESIGNS[selectedDesign] || DESIGNS.diana
 
+  useEffect(()=>{
+    const opened=()=>trackMarketing('checkout_opened',{design:selectedDesign,package:packageType})
+    opened();window.addEventListener(ANALYTICS_READY_EVENT,opened)
+    return ()=>window.removeEventListener(ANALYTICS_READY_EVENT,opened)
+  },[selectedDesign,packageType])
+
   async function handleSubmit(e) {
     e.preventDefault()
     if (submitLock.current) return
     setError('')
 
     if (!email || !email.includes('@')) {
+      trackMarketing('checkout_failed',{design:selectedDesign,package:packageType,category:'validation'})
       setError('Zadajte platný e-mail.')
       return
     }
     if (!coupleName.trim()) {
+      trackMarketing('checkout_failed',{design:selectedDesign,package:packageType,category:'validation'})
       setError('Zadajte mená páru.')
       return
     }
@@ -53,18 +62,20 @@ export default function CheckoutModal({ packageName, packageType, packagePrice, 
       const requestKey = await getFormRequestKey('checkout', { ...payload, packagePrice })
       const res = await fetch('/api/checkout', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, request_key: requestKey }),
+        body: JSON.stringify({ ...payload, request_key: requestKey, analytics_token:analyticsConsentToken() || undefined }),
       })
 
       const data = await res.json()
 
       if (!res.ok) {
+        trackMarketing('checkout_failed',{design:selectedDesign,package:packageType,category:res.status===400 ? 'validation' : 'unavailable'})
         setError(data.error || 'Nastala chyba. Skúste prosím znova.')
         return
       }
 
       window.location.href = data.url
     } catch {
+      trackMarketing('checkout_failed',{design:selectedDesign,package:packageType,category:'network'})
       setError('Nastala chyba. Skúste prosím znova.')
     } finally {
       submitLock.current = false

@@ -1,3 +1,4 @@
+import MarketingAnalyticsBoundary from '../components/MarketingAnalyticsBoundary'
 import Link from 'next/link'
 import PricingSection from './components/PricingSection'
 import HowItWorksVisual from '../components/HowItWorksVisual'
@@ -161,6 +162,7 @@ const TEMPLATES = [
 export default function HomePage() {
   return (
     <main className={`${sansClassName} ${styles.page}`} style={pageStyle}>
+      <MarketingAnalyticsBoundary />
       <HomeNavigation />
       <Hero />
       <HowItWorks />
@@ -231,7 +233,7 @@ function Hero() {
           <Link href="#portfolio" style={heroPrimaryButtonStyle}>
             Vybrať náš svadobný štýl ↓
           </Link>
-          <Link href="/ukazka" style={heroSecondaryButtonStyle}>
+          <Link href="/ukazka" data-design-preview="diana" data-analytics-placement="hero" style={heroSecondaryButtonStyle}>
             Vyskúšať YesDay zadarmo
           </Link>
         </div>
@@ -314,7 +316,7 @@ function Templates() {
 
             <div style={templateActionStyle}>
               {template.href ? (
-                <Link href={getTemplateDemoHref(template)} style={templateLinkStyle}>
+                <Link href={getTemplateDemoHref(template)} data-design-preview={template.name.toLowerCase()} data-analytics-placement="gallery" style={templateLinkStyle}>
                   Vyskúšať šablónu zadarmo
                 </Link>
               ) : (

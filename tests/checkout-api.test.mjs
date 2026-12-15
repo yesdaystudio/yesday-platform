@@ -4,7 +4,7 @@ import { createCheckoutHandler } from '../lib/checkoutApi.mjs'
 import { createRequestProtection } from '../lib/requestProtection.mjs'
 
 const KEY = '123e4567-e89b-42d3-a456-426614174000'
-function setup(overrides = {}) {
+function setup(overrides = {}, dependencies = {}) {
   const created = [], completed = new Map()
   const db = { async rpc(name, args) {
     if (name === 'consume_request_limit') return { data: { allowed: true } }
@@ -21,7 +21,7 @@ function setup(overrides = {}) {
   class Stripe { checkout = { sessions: { create: async (payload, options) => { created.push({ payload, options }); return { url: 'https://checkout.example.invalid/test' } } } } }
   const protection = createRequestProtection({ db, secret: 'test' })
   const env = { NODE_ENV: 'production', SALES_OPEN: 'true', STRIPE_SECRET_KEY: 'sk_test_fake', NEXT_PUBLIC_SITE_URL: 'https://preview.example.invalid', ...overrides }
-  const handler = createCheckoutHandler({ Stripe, env, getProtection: () => protection })
+  const handler = createCheckoutHandler({ Stripe, env, getProtection: () => protection, ...dependencies })
   const call = (patch = {}) => handler(new Request('https://preview.example.invalid/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ request_key: KEY, package_type: 'essential', customer_email: 'test@example.invalid', couple_display_name: 'Test a Test', design_family: 'diana', ...patch }) }))
   return { call, created }
 }
@@ -56,4 +56,12 @@ test('private checkout still requires its access token and a test Stripe key', a
   const unsafe = setup({ CHECKOUT_TEST_ONLY: 'true', CHECKOUT_TEST_ACCESS_TOKEN: 'private-test-access', STRIPE_SECRET_KEY: 'sk_live_fake' })
   assert.equal((await unsafe.call({ test_access_token: 'private-test-access' })).status, 503)
   assert.equal(unsafe.created.length, 0)
+})
+
+test('analytics failure cannot prevent checkout; analytics token is not forwarded to Stripe metadata',async()=>{
+ let calls=0
+ const f=setup({}, {recordCheckout:async()=>{calls++;throw new Error('analytics unavailable')}})
+ assert.equal((await f.call({analytics_token:'private-consent-token'})).status,200)
+ assert.equal((await f.call({analytics_token:'changed-consent-token'})).status,200)
+ assert.equal(calls,1);assert.equal(JSON.stringify(f.created).includes('consent-token'),false)
 })

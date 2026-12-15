@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createStripeOnboardingApi, paidSessionPayload } from '../lib/stripeOnboardingApi.mjs'
 const SESSION={id:'cs_test_a',status:'complete',payment_status:'paid',mode:'payment',currency:'eur',amount_total:24900,livemode:true,customer_email:'test@example.invalid',metadata:{package_type:'signature',couple_display_name:'Test a Test',design_family:'botanique',external_order_id:'never-trust-this'}}
-function setup({session=SESSION,eventType='checkout.session.completed',badSignature=false,fail=false}={}){
+function setup({session=SESSION,eventType='checkout.session.completed',badSignature=false,fail=false,recordPurchase=async()=>{}}={}){
  const called=[]
- const api=createStripeOnboardingApi({env:{STRIPE_SECRET_KEY:'fake',STRIPE_WEBHOOK_SECRET:'fake',VERCEL_ENV:'production'},log:()=>{},getStripe:()=>({webhooks:{constructEvent:()=>{if(badSignature)throw Error();return {id:'evt_a',type:eventType,data:{object:session}}}},checkout:{sessions:{retrieve:async()=>session}}}),runOnboarding:async p=>{called.push(p);if(fail)throw Error('test');return {project_slug:'test',email_sent:true,access_url:'SECRET'}}})
+ const api=createStripeOnboardingApi({env:{STRIPE_SECRET_KEY:'fake',STRIPE_WEBHOOK_SECRET:'fake',VERCEL_ENV:'production'},log:()=>{},getStripe:()=>({webhooks:{constructEvent:()=>{if(badSignature)throw Error();return {id:'evt_a',type:eventType,data:{object:session}}}},checkout:{sessions:{retrieve:async()=>session}}}),recordPurchase,runOnboarding:async p=>{called.push(p);if(fail)throw Error('test');return {project_slug:'test',email_sent:true,access_url:'SECRET'}}})
  const request=()=>new Request('https://example.invalid/webhook',{method:'POST',headers:{'stripe-signature':'test'},body:'test'})
  return {api,called,request}
 }
@@ -34,4 +34,12 @@ test('onboarding error returns retryable webhook response; malformed session is 
 
 test('expired checkout stops polling and never provisions a project',async()=>{
  const f=setup({session:{...SESSION,status:'expired',payment_status:'unpaid'}});assert.deepEqual(await f.api.complete(SESSION.id),{ready:false,expired:true,livemode:true});assert.equal(f.called.length,0)
+})
+
+test('purchase analytics only follows valid paid onboarding and never blocks access',async()=>{
+ let calls=0
+ const track=async()=>{calls++;throw new Error('offline analytics')}
+ const unpaid=setup({session:{...SESSION,payment_status:'unpaid'},recordPurchase:track});await unpaid.api.webhook(unpaid.request());assert.equal(calls,0)
+ const paid=setup({recordPurchase:track});assert.equal((await paid.api.webhook(paid.request())).status,200);assert.equal((await paid.api.complete(SESSION.id)).ready,true);assert.equal(calls,2)
+ assert.throws(()=>paidSessionPayload({...SESSION,amount_total:undefined,metadata:{package_type:'__proto__'}},null,{}))
 })

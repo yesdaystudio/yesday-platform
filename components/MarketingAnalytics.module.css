@@ -1,0 +1,8 @@
+.panel {position:fixed;bottom:22px;left:22px;z-index:2000;max-width:480px;padding:24px;background:#fffaf5;color:#59483c;border:1px solid #d6c6b7;box-shadow:0 12px 45px #37291d24;font-family:Arial,sans-serif;font-size:13px;line-height:1.6}
+.panel h2 {font:400 23px Georgia,serif;margin:0 0 12px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.actions button {flex:1;padding:11px 14px;background:#fffaf5;color:#59483c;border:1px solid #8e7560;font:inherit;cursor:pointer}
+.actions button:focus-visible,.preferences:focus-visible {outline:2px solid #59483c;outline-offset:3px}
+.actions button:disabled {opacity:.5;cursor:default}
+.preferences {position:fixed;bottom:6px;right:10px;z-index:1900;padding:5px 8px;font:11px Arial,sans-serif;background:#fffaf5;color:#6b594a;border:1px solid #ded3c6;cursor:pointer}
+@media(max-width:600px){.panel {left:12px;right:12px;bottom:30px;max-width:none;padding:20px}}

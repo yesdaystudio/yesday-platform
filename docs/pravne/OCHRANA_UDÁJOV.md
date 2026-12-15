@@ -51,3 +51,7 @@ Pomocné limity formulárov používajú HMAC odtlačky namiesto surových ident
 Podľa okolností môžete žiadať prístup, opravu, vymazanie, obmedzenie či prenosnosť, namietať voči spracúvaniu založenému na oprávnenom záujme a odvolať súhlas. Nie každé právo sa uplatní na každý účel; zákonné uchovanie dokladov môže pokračovať. Žiadosť pošlite na [DOPLNIŤ]. Totožnosť overíme primerane, bez zbytočného získavania ďalších údajov. Môžete podať sťažnosť Úradu na ochranu osobných údajov SR: https://dataprotection.gov.sk/.
 
 [DOPLNIŤ presné informácie o povinných a dobrovoľných poliach, dôsledkoch neposkytnutia a prípadnom automatizovanom rozhodovaní po overení celého procesu. Dátum účinnosti doplniť až po revízii.]
+
+## Pripravené meranie predaja – neaktivované
+
+Navrhnutý PostHog EU: po voliteľnom súhlase pseudonymný identifikátor, obmedzené udalosti predajného webu/ukážok a serverovo overených nákupov. Žiadne mená, kontakty, obsah formulárov, údaje hostí, úplné URL ani klientska IP sa do analytického payloadu neposielajú. Nie je zapnutý replay ani profily osôb. Technická platnosť súhlasu a prvostranných väzieb je 180 dní. Pred aktiváciou právne posúdiť lehotu, DPA, provider retenciu, prípadné prenosy a práva; samotná EU inštancia tieto povinnosti nerieši. Implementácia a otvorené body: [MERANIE_PREDAJA.md](../MERANIE_PREDAJA.md).

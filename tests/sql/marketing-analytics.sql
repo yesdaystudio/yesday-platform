@@ -1,0 +1,22 @@
+-- Synthetic anonymous IDs only; no provider calls, always rolled back.
+begin;
+create temporary table marketing_results(test text,passed boolean);
+create temporary table marketing_ids as select encode(gen_random_bytes(32),'hex') token_hash,gen_random_uuid() visitor,encode(gen_random_bytes(32),'hex') session_hash,gen_random_uuid() event_id;
+insert into public.marketing_analytics_consents(token_hash,distinct_id,version) select token_hash,visitor,'2026-12-15' from marketing_ids;
+insert into public.marketing_checkout_links(session_hash,consent_hash,purchase_event_id,package_type,design) select session_hash,token_hash,event_id,'essential','cathedral' from marketing_ids;
+insert into marketing_results select 'consented purchase claimed once',public.claim_purchase_analytics(session_hash)->>'distinct_id'=visitor::text from marketing_ids;
+insert into marketing_results select 'repeated webhook cannot claim again',public.claim_purchase_analytics(session_hash) is null from marketing_ids;
+update public.marketing_checkout_links set purchase_recorded=false where session_hash=(select session_hash from marketing_ids);
+update public.marketing_analytics_consents set expires_at=now()-interval '1 second' where token_hash=(select token_hash from marketing_ids);
+insert into marketing_results select 'expired consent cannot attribute a purchase',public.claim_purchase_analytics(session_hash) is null from marketing_ids;
+select public.cleanup_marketing_analytics();
+insert into marketing_results select 'expiry cleans linkage too',count(*)=0 from public.marketing_checkout_links where session_hash=(select session_hash from marketing_ids);
+insert into public.marketing_analytics_consents(token_hash,distinct_id,version) select token_hash,visitor,'2026-12-15' from marketing_ids;
+insert into public.marketing_checkout_links(session_hash,consent_hash,purchase_event_id,package_type,design) select session_hash,token_hash,event_id,'essential','cathedral' from marketing_ids;
+delete from public.marketing_analytics_consents where token_hash=(select token_hash from marketing_ids);
+insert into marketing_results select 'withdrawal removes checkout linkage',count(*)=0 from public.marketing_checkout_links where session_hash=(select session_hash from marketing_ids);
+insert into marketing_results select 'withdrawn purchase cannot be attributed',public.claim_purchase_analytics(session_hash) is null from marketing_ids;
+insert into marketing_results values('anonymous cannot read visitors',not has_table_privilege('anon','public.marketing_analytics_consents','SELECT')),('clients cannot read checkout attribution',not has_table_privilege('authenticated','public.marketing_checkout_links','SELECT')),('clients cannot forge a server purchase',not has_function_privilege('authenticated','public.claim_purchase_analytics(text)','EXECUTE'));
+do $$begin if exists(select 1 from marketing_results where not coalesce(passed,false)) then raise exception 'Marketing analytics validation failed';end if;end $$;
+select jsonb_build_object('checks',count(*),'passed',bool_and(passed)) result from marketing_results;
+rollback;
