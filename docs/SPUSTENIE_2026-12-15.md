@@ -20,6 +20,12 @@ Zdroje:
 
 E-mail info.yesdaystudio@gmail.com, prvá odpoveď do 2 pracovných dní. Znenie doplnené na predajný web aj do interných návrhov VOP, ochrany údajov a reklamácií. Nejde o prísľub vyriešenia každej požiadavky do 2 dní ani pohotovosť počas svadby. Predajca a IČO sú doplnené v pracovných návrhoch; sídlo/register, daňové údaje a ďalšie otvorené body ostávajú označené. Právne dokumenty neboli zverejnené ako platné.
 
+## Fakturácia — potvrdené Dianou
+
+Fakturačným systémom bude **iDoklad**. Odpoveď o účtovníkovi je zatiaľ otvorená; Diana čaká na manžela. Nepýtať sa opakovane, či už je účtovník vybraný, kým nepríde nová informácia. Daňový režim, číslovanie a druh dokladov ešte neboli schválené.
+
+Oficiálny slovenský cenník k 15. 12. 2026 uvádza vlastné API prepojenie v balíku Prémiové (75 000 požiadaviek mesačne), 13,90 € bez DPH pri mesačnej platbe, ekvivalent 11,60 €/mesiac bez DPH pri ročnej platbe. Skutočný existujúci účet, predplatné a dostupnosť API pre ZWICK neboli skontrolované; nič nebolo zakúpené ani zmenené. Plán integrácie a podmienky overenia: [FAKTURACIA_IDOKLAD.md](FAKTURACIA_IDOKLAD.md).
+
 ## Dokončené v tomto kroku
 
 - Opätovne prešlo pôvodných 92 lokálnych automatických testov; bez platby, e-mailu a produkčných klientskych údajov.
@@ -37,7 +43,7 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 | --- | --- |
 | Identita a podpora | Overený výpis a daňové údaje (e-mail a lehota odpovede sú potvrdené); rovnaké údaje na webe, v dokumentoch, Stripe a dokladoch. |
 | VOP a osobné údaje | Dokončené pracovné návrhy, klasifikácia služby/PDF/Atelieru, alergie a rodinné RSVP, schválené retencie a dodávateľské podmienky. Samotné doplnenie IČO nestačí. |
-| Objednávka a doklady | Verzie prijatých dokumentov, správne vyhlásenia a uchovateľné potvrdenie; zvolený fakturačný postup, refundácie a opravy dokladov. |
+| Objednávka a doklady | Verzie prijatých dokumentov, správne vyhlásenia a uchovateľné potvrdenie; napojenie zvoleného iDokladu, refundácie a opravy dokladov. Účtovné nastavenie ešte otvorené. |
 | Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Rozsah archívu galérie/textov ešte nie je hotový. |
 | Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
 | Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Žiadny reálny e-mail ani platba neboli týmto krokom autorizované/vykonané. |
