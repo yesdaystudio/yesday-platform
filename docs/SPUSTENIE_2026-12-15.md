@@ -49,6 +49,7 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 | VOP a osobné údaje | Dokončené pracovné návrhy, klasifikácia služby/PDF/Atelieru, alergie a rodinné RSVP, schválené retencie a dodávateľské podmienky. Samotné doplnenie IČO nestačí. |
 | Objednávka a doklady | Verzie prijatých dokumentov, správne vyhlásenia a uchovateľné potvrdenie; napojenie zvoleného iDokladu, refundácie a opravy dokladov. Účtovné nastavenie ešte otvorené. |
 | Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Rozsah archívu galérie/textov ešte nie je hotový. |
+| Návštevnosť a predaj | Analytika kliknutí a nákupného lievika zatiaľ nie je zapojená. Návrh merania a rozsahu: [MERANIE_PREDAJA.md](MERANIE_PREDAJA.md). Dôležité pred kampaňami, nepreukazuje právnu ani prevádzkovú pripravenosť. |
 | Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
 | Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Žiadny reálny e-mail ani platba neboli týmto krokom autorizované/vykonané. |
 
