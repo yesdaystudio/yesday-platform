@@ -47,3 +47,7 @@ Skoršiu retenciu alergií/RSVP, zrušenie svadby, prípadné predĺženie nad r
 ## Zmena modelu galérie – 15. 12. 2026
 
 Na žiadosť majiteľky sa nové fotografie neukladajú v YesDay. Pár vloží odkaz na vlastný externý album. Uvedené lehoty dostupnosti platia pre web a jeho odkaz, nie pre fotografie u externého poskytovateľa. Skrytie či výmaz odkazu neruší externý album. Predchádzajúce úlohy exportu a zálohovania nových fotografií v YesDay sú tým nahradené; kontrola prípadných historických súborov zostáva samostatnou úlohou.
+
+## Stav vynucovania lehoty – 15. 12. 2026
+
+Doplnené skončenie verejného prístupu a zápisov podľa uložených hraníc; počas nasledujúcich 30 dní súkromný režim na čítanie s JSON exportom textov/programu, CSV prehľadmi hostí a existujúcimi PDF tlačovinami. Po exportnej lehote sa súkromný obsah už nesprístupní. Automatické upozornenia a fyzický výmaz stále nie sú hotové; nevydávať ich za dokončené. Účtovná a právna retencia sa týmto nemení.

@@ -42,3 +42,7 @@ Pred zapojením workeru ešte treba:
 Pred migráciou prešla celá nová schéma v transakcii s rollbackom. Po nasadení prešlo 29 databázových kontrol so syntetickými projektmi a úplným rollbackom: skutočné owner uloženie, obojstranná izolácia, zákaz zmeny odvodených stĺpcov, história, letné/zimné časové hranice, staré úlohy, opakovaný dátum, chýbajúci dátum a platený/aktívny stav. Žiadne Auth API e-maily, platby, uzatvorenie webov ani výmaz obsahu sa nevykonali.
 
 V Safari bol overený aj náhľad v editore: svadba 29. 2. 2028 → dostupnosť 28. 2. 2029, upozornenia 29. 1./21. 2. 2029 a export do 30. 3. 2029. Pri ručnej zmene mesiaca na 29. 3. 2028 sa bez obnovenia stránky prepočítali dostupnosť na 29. 3. 2029, upozornenia na 27. 2./22. 3. 2029 a export na 28. 4. 2029.
+
+## Nadväzujúca implementácia 15. 12. 2026
+
+Vynucovanie verejnej a súkromnej lehoty, databázové obmedzenia a export sú opísané v [SERVICE_ACCESS.md](SERVICE_ACCESS.md). Uvedená fronta stále neodosiela upozornenia a nemaže údaje. Nové galérie sú odkazy na externé albumy, nie uložené fotografie.

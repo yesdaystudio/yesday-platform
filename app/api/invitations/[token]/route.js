@@ -26,7 +26,7 @@ export async function GET(_request, { params }) {
     project_slug: invitation.project.slug,
     couple_display_name: invitation.project.couple_display_name,
     has_responded: Number(count || 0) > 0,
-  })
+  }, {headers:{'Cache-Control':'no-store'}})
 }
 
 export const POST = createPersonalizedRsvpHandler({ getSupabaseAdmin, getProtection: getRequestProtection, loadInvitation })
@@ -43,7 +43,7 @@ async function loadInvitation(token) {
 
   const { data: project, error: projectError } = await supabaseAdmin
     .from('projects')
-    .select('slug, couple_display_name, package_type, project_status, payment_status')
+    .select('slug, couple_display_name, package_type, project_status, payment_status, service_ends_at, service_export_ends_at')
     .eq('id', invitation.project_id)
     .maybeSingle()
 

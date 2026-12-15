@@ -9,7 +9,7 @@ export default function ServiceScheduleSummary({weddingDate,savedProject,demo=fa
     <p style={{margin:'0 0 10px',fontWeight:600}}>{preview ? 'Dostupnosť podľa zvoleného dátumu' : 'Uložené termíny dostupnosti'}</p>
     <dl style={{display:'grid',gap:'8px',margin:0}}>
       <div><dt>{gallery ? 'Web a odkaz na fotogalériu do' : 'Web do'}</dt><dd style={{margin:0}}>{formatServiceDate(schedule.service_available_until)}</dd></div>
-      <div><dt>Upozornenia pred skončením</dt><dd style={{margin:0}}>{formatServiceDate(schedule.service_notice_30_on)} a {formatServiceDate(schedule.service_notice_7_on)}</dd></div>
+      <div><dt>Plánované upozornenia pred skončením</dt><dd style={{margin:0}}>{formatServiceDate(schedule.service_notice_30_on)} a {formatServiceDate(schedule.service_notice_7_on)}</dd></div>
       <div><dt>Stiahnutie obsahu z klientskej zóny do</dt><dd style={{margin:0}}>{formatServiceDate(schedule.service_export_until)}</dd></div>
     </dl>
     <p style={{margin:'12px 0 0',fontSize:'12px'}}>Zmena dátumu je bez príplatku. Termíny platia do konca uvedeného dňa v čase Europe/Bratislava.{preview && !demo ? ' Nové termíny sa potvrdia uložením zmien.' : ''}</p>

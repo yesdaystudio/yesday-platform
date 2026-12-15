@@ -6,6 +6,8 @@ import ClientEditor from "../../../components/ClientEditor"
 import ClientOverview from "../../../components/ClientOverview"
 import ClientDashboard from "../../../components/ClientDashboard"
 import ClientAccommodation from "../../../components/ClientAccommodation"
+import ClientArchive from "../../../components/ClientArchive"
+import {servicePhase} from "../../../lib/serviceAccess.mjs"
 import ClientGallery from "../../../components/ClientGallery"
 import DianaStationerySet from "../../../components/DianaStationerySet"
 import ChloeStationerySet from "../../../components/ChloeStationerySet"
@@ -42,6 +44,7 @@ export default function ClientZonePage() {
   const params = useParams()
   const slug = params?.slug
   const router = useRouter()
+  const [clock,setClock]=useState(()=>new Date())
   const [loading, setLoading] = useState(true)
   const [accessDenied, setAccessDenied] = useState(false)
   const [activeTab, setActiveTab] = useState(TABS.OVERVIEW)
@@ -53,6 +56,13 @@ export default function ClientZonePage() {
   const baseUrl = getBaseUrl()
   const weddingWebsiteUrl = slug && baseUrl ? `${baseUrl}/${slug}` : ""
   const showAccommodationTab = packageType === "signature" || packageType === "atelier"
+
+  useEffect(()=>{
+    const refresh=()=>setClock(new Date())
+    const timer=window.setInterval(refresh,30000)
+    document.addEventListener('visibilitychange',refresh)
+    return ()=>{window.clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}
+  },[])
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -85,7 +95,7 @@ export default function ClientZonePage() {
         } else {
           setProject(projectData)
           setPackageType(String(projectData?.package_type || "signature").toLowerCase().trim())
-          setOverviewData(await loadOverviewData(projectData.id))
+          if(servicePhase(projectData) !== "ended") setOverviewData(await loadOverviewData(projectData.id))
         }
       }
 
@@ -150,6 +160,38 @@ export default function ClientZonePage() {
     rememberOnboardingStep("stationery")
     setActiveTab(TABS.QR_CODE)
   }
+
+  function renderStationery() {
+    return <>              {project?.design_family === "chloe" ? (
+                <ChloeStationerySet
+                  project={project}
+                  weddingWebsiteUrl={weddingWebsiteUrl}
+                  qrDataUrl={qrDataUrl}
+                  qrError={qrError}
+                />
+              ) : project?.design_family === "botanique" || project?.design_family === "penelope" || project?.design_family === "fleurie" || project?.design_family === "provence" || project?.design_family === "lavande" || project?.design_family === "veno" || project?.design_family === "riviera" || project?.design_family === "cathedral" ? (
+                <AlternativeStationerySet
+                  variant={project.design_family}
+                  project={project}
+                  weddingWebsiteUrl={weddingWebsiteUrl}
+                  qrDataUrl={qrDataUrl}
+                  qrError={qrError}
+                />
+              ) : (
+                <DianaStationerySet
+                  project={project}
+                  weddingWebsiteUrl={weddingWebsiteUrl}
+                  qrDataUrl={qrDataUrl}
+                  qrError={qrError}
+                />
+              )}
+</>
+  }
+  const phase=servicePhase(project,clock)
+  if(!loading && !accessDenied && phase !== 'active') return <main className={styles.page}><section className={styles.shell}>
+    <div className={styles.header}><h1 style={titleStyle}>Vaša svadba v YesDay</h1><button onClick={handleLogout} style={logoutButtonStyle}>Odhlásiť sa</button></div>
+    <section className={styles.content}>{phase === 'export' ? <ClientArchive slug={slug} project={project}>{renderStationery()}</ClientArchive> : <><h2>Dostupnosť služby sa skončila</h2><p>Lehota na stiahnutie svadobného obsahu už uplynula. Ak potrebujete pomoc, napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>.</p></>}</section>
+  </section></main>
 
   if (loading) {
     return <main style={pageStyle}>Načítavam klientsku zónu...</main>
@@ -240,29 +282,7 @@ export default function ClientZonePage() {
 
           {activeTab === TABS.QR_CODE && (
             <section style={qrSectionStyle}>
-              {project?.design_family === "chloe" ? (
-                <ChloeStationerySet
-                  project={project}
-                  weddingWebsiteUrl={weddingWebsiteUrl}
-                  qrDataUrl={qrDataUrl}
-                  qrError={qrError}
-                />
-              ) : project?.design_family === "botanique" || project?.design_family === "penelope" || project?.design_family === "fleurie" || project?.design_family === "provence" || project?.design_family === "lavande" || project?.design_family === "veno" || project?.design_family === "riviera" || project?.design_family === "cathedral" ? (
-                <AlternativeStationerySet
-                  variant={project.design_family}
-                  project={project}
-                  weddingWebsiteUrl={weddingWebsiteUrl}
-                  qrDataUrl={qrDataUrl}
-                  qrError={qrError}
-                />
-              ) : (
-                <DianaStationerySet
-                  project={project}
-                  weddingWebsiteUrl={weddingWebsiteUrl}
-                  qrDataUrl={qrDataUrl}
-                  qrError={qrError}
-                />
-              )}
+              {renderStationery()}
               {packageType === "signature" || packageType === "atelier" ? (
                 <PersonalizedQrManager project={project} weddingWebsiteUrl={weddingWebsiteUrl} />
               ) : null}

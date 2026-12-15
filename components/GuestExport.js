@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from 'react'
 import { buildGuestExport, guestExportFilename, GUEST_EXPORT_PROFILES } from '../lib/guestExport.mjs'
 import styles from './GuestExport.module.css'
 
-export default function GuestExport({ responses, packageType, slug }) {
+export default function GuestExport({ responses, packageType, slug, allResponses=false }) {
   const id=useId()
   const [profile,setProfile]=useState('guests')
   const [includeContacts,setIncludeContacts]=useState(false)
@@ -32,7 +32,7 @@ export default function GuestExport({ responses, packageType, slug }) {
   return <details className={styles.panel}>
     <summary>Stiahnuť prehľad hostí</summary>
     <div className={styles.content}>
-      <p>Prehľad otvoríte v Exceli alebo Google Sheets. Použije sa aktuálny výber podľa vyhľadávania a filtra vyššie.</p>
+      <p>Prehľad otvoríte v Exceli alebo Google Sheets. {allResponses ? 'Prehľad obsahuje všetky uložené odpovede.' : 'Použije sa aktuálny výber podľa vyhľadávania a filtra vyššie.'}</p>
       <label className={styles.field} htmlFor={`${id}-profile`}>Čo chcete pripraviť?
         <select id={`${id}-profile`} value={selectedProfile} onChange={event=>{setProfile(event.target.value);setMessage('')}}>
           {GUEST_EXPORT_PROFILES.filter(item=>!item.premium || premium).map(item=><option key={item.key} value={item.key}>{item.label}</option>)}
