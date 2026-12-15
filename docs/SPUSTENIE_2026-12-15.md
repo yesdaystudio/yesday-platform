@@ -20,6 +20,10 @@ Zdroje:
 
 E-mail info.yesdaystudio@gmail.com, prvá odpoveď do 2 pracovných dní. Znenie doplnené na predajný web aj do interných návrhov VOP, ochrany údajov a reklamácií. Nejde o prísľub vyriešenia každej požiadavky do 2 dní ani pohotovosť počas svadby. Predajca a IČO sú doplnené v pracovných návrhoch; sídlo/register, daňové údaje a ďalšie otvorené body ostávajú označené. Právne dokumenty neboli zverejnené ako platné.
 
+## Presunutie svadby — potvrdené Dianou
+
+Zmena dátumu bez príplatku. Web a galéria sú dostupné 12 mesiacov od nového dátumu; podľa neho sa prepočítajú upozornenia 30/7 dní aj následná 30-dňová lehota na súkromný export. Zapracované do pracovných VOP a špecifikácie ukončenia; samotná automatizácia ešte nie je implementovaná. Maximálny predstih nákupu a zrušenie svadby zostávajú otvorené. Nepridávať poplatok ani limit počtu presunov bez ďalšieho rozhodnutia.
+
 ## Fakturácia — potvrdené Dianou
 
 Fakturačným systémom bude **iDoklad**. Odpoveď o účtovníkovi je zatiaľ otvorená; Diana čaká na manžela. Nepýtať sa opakovane, či už je účtovník vybraný, kým nepríde nová informácia. Daňový režim, číslovanie a druh dokladov ešte neboli schválené.
@@ -48,4 +52,4 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 | Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
 | Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Žiadny reálny e-mail ani platba neboli týmto krokom autorizované/vykonané. |
 
-Schválené obchodné pravidlá ostávajú zachované: Essential/Signature = editor + technická pomoc; individuálna tvorba v Atelieri; web/galéria 12 mesiacov po svadbe + 30 dní na súkromný export. Presunutie/zrušenie svadby, maximálny predstih a rozsah Atelieru ešte treba dohodnúť.
+Schválené obchodné pravidlá ostávajú zachované: Essential/Signature = editor + technická pomoc; individuálna tvorba v Atelieri; web/galéria 12 mesiacov po svadbe + 30 dní na súkromný export. Bezplatný presun svadby s prepočtom dostupnosti od nového dátumu je potvrdený. Zrušenie svadby, maximálny predstih a rozsah Atelieru ešte treba dohodnúť.

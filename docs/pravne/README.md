@@ -10,13 +10,13 @@
 
 ## Potvrdené 15. 12. 2026
 
-Predajca ZWICK s. r. o., IČO 58034722; Diana je konateľkou. Podpora info.yesdaystudio@gmail.com s prvou odpoveďou do 2 pracovných dní. Tieto údaje sú zapracované do návrhov. Úradný výpis, daňové údaje a kontaktný telefón ostávajú na doplnenie/overenie; ostatné právne a procesné otázky nižšie tým nie sú uzavreté.
+Predajca ZWICK s. r. o., IČO 58034722; Diana je konateľkou. Podpora info.yesdaystudio@gmail.com s prvou odpoveďou do 2 pracovných dní. Potvrdený je aj bezplatný presun svadby: dostupnosť 12 mesiacov od nového dátumu, s prepočtom upozornení a 30-dňovej exportnej lehoty. Tieto rozhodnutia sú zapracované do návrhov, automatizácia konca služby však ešte nie je hotová. Úradný výpis, daňové údaje a kontaktný telefón ostávajú na doplnenie/overenie; ostatné právne a procesné otázky nižšie tým nie sú uzavreté.
 
 ## Čo doplniť pred právnou kontrolou a spustením
 
 1. Overiť sídlo, register/zápis a spôsob konania; doplniť daňové údaje a telefón. Obchodné meno, IČO a e-mail sú potvrdené vyššie.
 2. Podpora: e-mail a odpoveď do 2 pracovných dní sú potvrdené. Zostáva začiatok poskytovania a maximálna lehota od nákupu do svadby.
-3. Presunutie/zrušenie svadby a technickú realizáciu schválených pravidiel v `UKONCENIE_SLUZBY.md`. Retenciu nemožno vyhlásiť za implementovanú.
+3. Zrušenie svadby a technickú realizáciu schválených pravidiel v `UKONCENIE_SLUZBY.md`. Retenciu nemožno vyhlásiť za implementovanú.
 4. Právne posúdenie kombinácie priebežnej služby, PDF a Atelieru; dokončiť poučenie o odstúpení a reklamačné lehoty podľa tohto posúdenia.
 5. Roly pri údajoch hostí, zdravotné údaje, odpovede za ďalších dospelých a deti, konkrétne lehoty uchovávania, DPA a prenosy dodávateľov.
 6. Overiť licencie všetkých fontov, ilustrácií a obrázkov pre komerčné použitie aj export PDF. Posúdiť prístupnosť služby.

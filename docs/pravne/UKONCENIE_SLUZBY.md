@@ -1,6 +1,6 @@
 # Ukončenie služby a uchovávanie — schválené obchodné pravidlá
 
-Potvrdené používateľkou 6. 11. 2026. **Pravidlá sú schválené, technická realizácia zatiaľ nie je hotová.** Tento dokument nezavádza automatické mazanie ani odosielanie e-mailov.
+Potvrdené používateľkou 6. 11. 2026; pravidlo presunutia svadby doplnené po potvrdení 15. 12. 2026. **Pravidlá sú schválené, technická realizácia zatiaľ nie je hotová.** Tento dokument nezavádza automatické mazanie ani odosielanie e-mailov.
 
 ## Dohodnutý priebeh
 
@@ -9,9 +9,17 @@ Potvrdené používateľkou 6. 11. 2026. **Pravidlá sú schválené, technická
 3. Po skončení sa verejný web aj galéria vypnú. V súkromnej klientskej zóne zostáva ďalších 30 dní možnosť stiahnuť obsah.
 4. Po tejto lehote sa svadobný obsah vymaže.
 
+## Presunutie svadby — potvrdené 15. 12. 2026
+
+- Zmena dátumu svadby je bez príplatku.
+- Dostupnosť webu a galérie je 12 mesiacov od nového dátumu svadby.
+- Podľa nového konca sa prepočítajú upozornenia 30 a 7 dní vopred aj následná 30-dňová lehota súkromného exportu.
+- Toto rozhodnutie neurčuje poplatok, limit počtu presunov ani maximálny predstih nákupu; nevkladať také obmedzenia bez ďalšieho rozhodnutia.
+- Automatický prepočet a riadenie životného cyklu ešte nie sú implementované. Bežné uloženie dátumu v editore dnes nie je dôkazom, že upozornenia/ukončenie fungujú.
+
 ### Návrh zákazníckeho textu po implementácii
 
-Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mesiacov po svadbe. Na koniec dostupnosti vás upozorníme e-mailom 30 a 7 dní vopred. Potom verejný web a galériu vypneme. Nasledujúcich 30 dní si budete môcť svoj obsah stiahnuť zo súkromnej klientskej zóny. Po tejto lehote svadobný obsah vymažeme. Uchovávanie účtovných dokladov a ďalších údajov, ktoré musíme alebo oprávnene potrebujeme uchovať osobitne, sa riadi dokumentom Ochrana osobných údajov.
+Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mesiacov po svadbe. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať od nového dátumu. Na koniec dostupnosti vás upozorníme e-mailom 30 a 7 dní vopred. Potom verejný web a galériu vypneme. Nasledujúcich 30 dní si budete môcť svoj obsah stiahnuť zo súkromnej klientskej zóny. Po tejto lehote svadobný obsah vymažeme. Uchovávanie účtovných dokladov a ďalších údajov, ktoré musíme alebo oprávnene potrebujeme uchovať osobitne, sa riadi dokumentom Ochrana osobných údajov.
 
 [DOPLNIŤ presné termíny a rozsah exportu; informáciu o dobe dobehnutia záloh. Nepublikovať, kým proces nefunguje.]
 
@@ -19,7 +27,7 @@ Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mes
 
 - Jednotný koniec služby v časovej zóne Europe/Bratislava, kalendárne mesiace, definovaný prípad 29. februára. V UI zobraziť konkrétny dátum a čas; otestovať hranice a zmenu letného času.
 - Uložená a auditovateľná lehota. Dátum nesmie chýbať; pri nejasnom historickom projekte nič automaticky nemažte.
-- Presunutie svadby a maximálne trvanie od nákupu sú stále otvorené. Samotná voľná zmena dátumu v editore nesmie bez pravidiel viesť k neobmedzenému predlžovaniu ani spôsobiť okamžitý výmaz.
+- Zmena dátumu musí v jednej bezpečnej operácii prepočítať koniec dostupnosti a exportnú lehotu podľa schváleného pravidla. Uložiť audit zmeny; staré čakajúce upozornenia a výmazové úlohy nesmú byť po zmene vykonané pre pôvodný termín. Max. predstih nákupu je ešte otvorený; nevymýšľať dodatočný limit počtu bezplatných presunov. Otestovať presun pred aj po odoslaní upozornenia, súbeh s cron úlohou a zmenu na skorší dátum. Nejasný historický projekt alebo sporný stav nesmie spustiť okamžitý automatický výmaz.
 - Rovnaká kontrola expirácie na verejnom webe, API, oboch RSVP, galérii, nahrávaní, personalizovaných pozvánkach a plánovaných e-mailoch. Nestačí len skryť homepage.
 - E-maily sa evidujú ako samostatné doručenia a neopakujú sa pri retry cronu. Výpadok jedného odoslania nesmie preskočiť bezpečný proces ani vymazať údaje bez diagnostiky. Reálne testovacie odoslanie osobitne autorizovať.
 - Po skončení je klientsky projekt len na čítanie/export; žiadne nové verejné odpovede, nahrávanie ani svadobné pripomienky. Účet s iným aktívnym projektom zostáva funkčný.
@@ -30,4 +38,4 @@ Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mes
 
 ## Čo toto rozhodnutie nevyriešilo
 
-Skoršiu retenciu alergií/RSVP, presunutie alebo zrušenie svadby, platené predĺženie, maximálny predstih nákupu, účtovné lehoty, provider logy a zálohy. Neinterpretovať 12 mesiacov ako právny dôvod uchovávať všetky údaje hostí počas celej doby.
+Skoršiu retenciu alergií/RSVP, zrušenie svadby, prípadné predĺženie nad rámec presunu termínu, maximálny predstih nákupu, účtovné lehoty, provider logy a zálohy. Neinterpretovať 12 mesiacov ako právny dôvod uchovávať všetky údaje hostí počas celej doby.
