@@ -23,6 +23,10 @@ Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mes
 
 [DOPLNIŤ rozsah exportu a informáciu o dobe dobehnutia záloh. Termín sa počíta do konca výročného dňa v Europe/Bratislava; 29. február sa v nasledujúcom nepriestupnom roku zmení na 28. február. Nepublikovať, kým proces nefunguje.]
 
+## Rozsah produktu — upresnené Dianou 15. 12. 2026
+
+Samostatné stiahnutie funkčného svadobného webu na pamiatku nie je požadovanou funkciou. Nesľubovať offline kópiu HTML webu ani jeho prevádzkovanie po skončení dostupnosti. Stiahnuteľné tlačoviny a prehľady hostí zostávajú súčasťou produktu; dokončenie exportu fotografií a presný rozsah exportu vlastných dát sa tým nerušia.
+
 ## Technické akceptačné podmienky
 
 - Jednotný koniec služby v časovej zóne Europe/Bratislava, kalendárne mesiace, definovaný prípad 29. februára. V UI zobraziť konkrétny dátum a čas; otestovať hranice a zmenu letného času.

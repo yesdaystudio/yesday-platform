@@ -24,6 +24,12 @@ E-mail info.yesdaystudio@gmail.com, prvá odpoveď do 2 pracovných dní. Znenie
 
 Zmena dátumu bez príplatku. Web a galéria sú dostupné 12 mesiacov od nového dátumu; podľa neho sa prepočítajú upozornenia 30/7 dní aj následná 30-dňová lehota na súkromný export. Zapracované do pracovných VOP a špecifikácie ukončenia. Automatický prepočet termínov bol následne implementovaný a nasadený: databázový trigger, audit, verzované úlohy a zobrazenie v editore; 105 automatických a 29 rollback DB kontrol prešlo. Pozri [SERVICE_SCHEDULE.md](SERVICE_SCHEDULE.md). Odosielanie upozornení, vypnutie, úplný archív a výmaz ešte nie sú implementované. Maximálny predstih nákupu a zrušenie svadby zostávajú otvorené. Nepridávať poplatok ani limit počtu presunov bez ďalšieho rozhodnutia.
 
+## Galéria a úložisko — kontrola 15. 12. 2026
+
+Diana nepožaduje stiahnutie celého funkčného svadobného webu na pamiatku. Galéria je webová súčasť Signature/Atelier, nie archív fotografických originálov. Aktuálne overený bucket `wedding-gallery` v Supabase Storage je súkromný (`public=false`), prijíma JPEG a má limit 2 097 152 bajtov na súbor. Aplikácia spracúva JPG/PNG/WebP na JPEG max. 2000 px a 2 MiB; limit je 100 fotografií na svadbu. Teoretické maximum jednej plnej galérie je 200 MiB plus drobné metadáta, nie pevne rezervovaná kapacita.
+
+Samostatná záloha fotografických objektov a skúška jej obnovy ešte nie sú overené/hotové. Databázové zálohy Supabase nezahŕňajú obsah Storage objektov; treba osobitný postup (https://supabase.com/docs/guides/platform/backups). Aktuálny účtovaný plán, celková kvóta/spotreba a upozorňovanie na kapacitu neboli touto kontrolou overované. Hromadné stiahnutie galérie a automatické ukončenie/výmaz zostávajú otvorené.
+
 ## Fakturácia — potvrdené Dianou
 
 Fakturačným systémom bude **iDoklad**. Odpoveď o účtovníkovi je zatiaľ otvorená; Diana čaká na manžela. Nepýtať sa opakovane, či už je účtovník vybraný, kým nepríde nová informácia. Daňový režim, číslovanie a druh dokladov ešte neboli schválené.
