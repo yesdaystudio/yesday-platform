@@ -356,7 +356,7 @@ function PersonalPanel() {
         <li><div><strong>Váš obsah, vaše svadobné detaily</strong>V editore doplníte mená, miesta, program a texty. Získate web, pozvánku a QR kartičku na stiahnutie. Tlač si zabezpečíte podľa seba.</div></li>
         <li><div><strong>Odpovede hostí na jednom mieste</strong>Zdieľate web alebo QR kód. Potvrdenia účasti a výber jedla sa zobrazia v prehľade; Signature a Atelier pridajú aj ubytovanie a dopravu.</div></li>
       </ol>
-      <p className={styles.copy}>Neviete sa prihlásiť alebo si poradiť s editorom? Napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>. Pomoc s používaním je v Essential aj Signature. Ak chcete osobnú tvorbu textov a dizajnu, dohodneme ju v Atelieri.</p>
+      <p className={styles.copy}>Neviete sa prihlásiť alebo si poradiť s editorom? Napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>. Odpovieme do 2 pracovných dní. Pomoc s používaním je v Essential aj Signature. Ak chcete osobnú tvorbu textov a dizajnu, dohodneme ju v Atelieri.</p>
     </div>
   </section>
 }

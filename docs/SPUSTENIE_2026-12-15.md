@@ -16,6 +16,10 @@ Zdroje:
 - https://www.minv.sk/swift_data/source/verejna_sprava/zivnostenske_podnikanie_ozp2/Zoznam%20odporucanych%20oznaceni%20volnych%20zivnosti.pdf (body 37 a 39)
 - https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/513/20260817 (§ 133)
 
+## Podpora — potvrdené Dianou
+
+E-mail info.yesdaystudio@gmail.com, prvá odpoveď do 2 pracovných dní. Znenie doplnené na predajný web aj do interných návrhov VOP, ochrany údajov a reklamácií. Nejde o prísľub vyriešenia každej požiadavky do 2 dní ani pohotovosť počas svadby. Predajca a IČO sú doplnené v pracovných návrhoch; sídlo/register, daňové údaje a ďalšie otvorené body ostávajú označené. Právne dokumenty neboli zverejnené ako platné.
+
 ## Dokončené v tomto kroku
 
 - Opätovne prešlo pôvodných 92 lokálnych automatických testov; bez platby, e-mailu a produkčných klientskych údajov.
@@ -31,7 +35,7 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 
 | Krok | Konkrétny výsledok |
 | --- | --- |
-| Identita a podpora | Overený výpis, daňové údaje, zákaznícky e-mail a reálna lehota odpovede; rovnaké údaje na webe, v dokumentoch, Stripe a dokladoch. |
+| Identita a podpora | Overený výpis a daňové údaje (e-mail a lehota odpovede sú potvrdené); rovnaké údaje na webe, v dokumentoch, Stripe a dokladoch. |
 | VOP a osobné údaje | Dokončené pracovné návrhy, klasifikácia služby/PDF/Atelieru, alergie a rodinné RSVP, schválené retencie a dodávateľské podmienky. Samotné doplnenie IČO nestačí. |
 | Objednávka a doklady | Verzie prijatých dokumentov, správne vyhlásenia a uchovateľné potvrdenie; zvolený fakturačný postup, refundácie a opravy dokladov. |
 | Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Rozsah archívu galérie/textov ešte nie je hotový. |
