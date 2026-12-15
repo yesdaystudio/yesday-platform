@@ -46,3 +46,5 @@ V Safari bol overený aj náhľad v editore: svadba 29. 2. 2028 → dostupnosť 
 ## Nadväzujúca implementácia 15. 12. 2026
 
 Vynucovanie verejnej a súkromnej lehoty, databázové obmedzenia a export sú opísané v [SERVICE_ACCESS.md](SERVICE_ACCESS.md). Uvedená fronta stále neodosiela upozornenia a nemaže údaje. Nové galérie sú odkazy na externé albumy, nie uložené fotografie.
+
+Pripravený odosielateľ upozornení a deduplikácia sú v [SERVICE_NOTICES.md](SERVICE_NOTICES.md); globálne odosielanie zostáva vypnuté do prevádzkovej skúšky.

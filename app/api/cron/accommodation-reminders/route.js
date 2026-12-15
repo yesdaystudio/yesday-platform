@@ -1,3 +1,4 @@
+import {runScheduledServiceNotices} from '../../../../lib/service/notices'
 import { runAccommodationReminders } from '../../../../lib/accommodation/reminders'
 import { getSupabaseAdmin } from '../../../../lib/supabaseAdmin'
 
@@ -19,7 +20,10 @@ export async function GET(request) {
       now: new Date(),
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
     })
-    return Response.json({ ok: true, ...result })
+    let serviceNotices
+    try { serviceNotices=await runScheduledServiceNotices() }
+    catch(error) {console.error('[service-notices] Cron failed',error.code || error.name || 'unknown');return Response.json({ok:false,...result,error:'Service notice job failed'},{status:500})}
+    return Response.json({ ok: true, ...result, service_notices:serviceNotices })
   } catch (error) {
     console.error('[accommodation-reminders] Cron failed', error)
     return Response.json({ error: 'Accommodation reminder job failed' }, { status: 500 })
