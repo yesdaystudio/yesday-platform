@@ -1,6 +1,6 @@
 # Ukončenie služby a uchovávanie — schválené obchodné pravidlá
 
-Potvrdené používateľkou 6. 11. 2026; pravidlo presunutia svadby doplnené po potvrdení 15. 12. 2026. **Pravidlá sú schválené, technická realizácia zatiaľ nie je hotová.** Tento dokument nezavádza automatické mazanie ani odosielanie e-mailov.
+Potvrdené používateľkou 6. 11. 2026; pravidlo presunutia svadby doplnené po potvrdení 15. 12. 2026. **Pravidlá sú schválené. Automatický prepočet a verzovaný plán termínov sú nasadené od 15. 12. 2026; odosielanie upozornení, vynucovanie skončenia, úplný archív a výmaz ešte nie sú hotové.** Tento dokument nezavádza automatické mazanie ani odosielanie e-mailov.
 
 ## Dohodnutý priebeh
 
@@ -15,13 +15,13 @@ Potvrdené používateľkou 6. 11. 2026; pravidlo presunutia svadby doplnené po
 - Dostupnosť webu a galérie je 12 mesiacov od nového dátumu svadby.
 - Podľa nového konca sa prepočítajú upozornenia 30 a 7 dní vopred aj následná 30-dňová lehota súkromného exportu.
 - Toto rozhodnutie neurčuje poplatok, limit počtu presunov ani maximálny predstih nákupu; nevkladať také obmedzenia bez ďalšieho rozhodnutia.
-- Automatický prepočet a riadenie životného cyklu ešte nie sú implementované. Bežné uloženie dátumu v editore dnes nie je dôkazom, že upozornenia/ukončenie fungujú.
+- Automatický prepočet je implementovaný databázovým triggerom: uloženie dátumu atómovo aktualizuje termíny, zvýši verziu, uloží audit a zneplatní staré plánované udalosti. Editor zobrazuje nové termíny a po uložení použije autoritatívny výsledok databázy. Samotné odosielanie upozornení, vynucovanie skončenia a výmaz tým ešte nevznikli. Podrobnosti: `../SERVICE_SCHEDULE.md`.
 
 ### Návrh zákazníckeho textu po implementácii
 
 Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mesiacov po svadbe. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať od nového dátumu. Na koniec dostupnosti vás upozorníme e-mailom 30 a 7 dní vopred. Potom verejný web a galériu vypneme. Nasledujúcich 30 dní si budete môcť svoj obsah stiahnuť zo súkromnej klientskej zóny. Po tejto lehote svadobný obsah vymažeme. Uchovávanie účtovných dokladov a ďalších údajov, ktoré musíme alebo oprávnene potrebujeme uchovať osobitne, sa riadi dokumentom Ochrana osobných údajov.
 
-[DOPLNIŤ presné termíny a rozsah exportu; informáciu o dobe dobehnutia záloh. Nepublikovať, kým proces nefunguje.]
+[DOPLNIŤ rozsah exportu a informáciu o dobe dobehnutia záloh. Termín sa počíta do konca výročného dňa v Europe/Bratislava; 29. február sa v nasledujúcom nepriestupnom roku zmení na 28. február. Nepublikovať, kým proces nefunguje.]
 
 ## Technické akceptačné podmienky
 

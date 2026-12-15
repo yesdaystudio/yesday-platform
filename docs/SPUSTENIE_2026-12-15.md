@@ -22,7 +22,7 @@ E-mail info.yesdaystudio@gmail.com, prvá odpoveď do 2 pracovných dní. Znenie
 
 ## Presunutie svadby — potvrdené Dianou
 
-Zmena dátumu bez príplatku. Web a galéria sú dostupné 12 mesiacov od nového dátumu; podľa neho sa prepočítajú upozornenia 30/7 dní aj následná 30-dňová lehota na súkromný export. Zapracované do pracovných VOP a špecifikácie ukončenia; samotná automatizácia ešte nie je implementovaná. Maximálny predstih nákupu a zrušenie svadby zostávajú otvorené. Nepridávať poplatok ani limit počtu presunov bez ďalšieho rozhodnutia.
+Zmena dátumu bez príplatku. Web a galéria sú dostupné 12 mesiacov od nového dátumu; podľa neho sa prepočítajú upozornenia 30/7 dní aj následná 30-dňová lehota na súkromný export. Zapracované do pracovných VOP a špecifikácie ukončenia. Automatický prepočet termínov bol následne implementovaný a nasadený: databázový trigger, audit, verzované úlohy a zobrazenie v editore; 105 automatických a 29 rollback DB kontrol prešlo. Pozri [SERVICE_SCHEDULE.md](SERVICE_SCHEDULE.md). Odosielanie upozornení, vypnutie, úplný archív a výmaz ešte nie sú implementované. Maximálny predstih nákupu a zrušenie svadby zostávajú otvorené. Nepridávať poplatok ani limit počtu presunov bez ďalšieho rozhodnutia.
 
 ## Fakturácia — potvrdené Dianou
 

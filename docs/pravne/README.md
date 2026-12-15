@@ -10,7 +10,7 @@
 
 ## Potvrdené 15. 12. 2026
 
-Predajca ZWICK s. r. o., IČO 58034722; Diana je konateľkou. Podpora info.yesdaystudio@gmail.com s prvou odpoveďou do 2 pracovných dní. Potvrdený je aj bezplatný presun svadby: dostupnosť 12 mesiacov od nového dátumu, s prepočtom upozornení a 30-dňovej exportnej lehoty. Tieto rozhodnutia sú zapracované do návrhov, automatizácia konca služby však ešte nie je hotová. Úradný výpis, daňové údaje a kontaktný telefón ostávajú na doplnenie/overenie; ostatné právne a procesné otázky nižšie tým nie sú uzavreté.
+Predajca ZWICK s. r. o., IČO 58034722; Diana je konateľkou. Podpora info.yesdaystudio@gmail.com s prvou odpoveďou do 2 pracovných dní. Potvrdený je aj bezplatný presun svadby: dostupnosť 12 mesiacov od nového dátumu, s prepočtom upozornení a 30-dňovej exportnej lehoty. Tieto rozhodnutia sú zapracované do návrhov, prepočet termínov je nasadený, ale odosielanie upozornení, vypnutie a výmaz ešte nie sú hotové. Úradný výpis, daňové údaje a kontaktný telefón ostávajú na doplnenie/overenie; ostatné právne a procesné otázky nižšie tým nie sú uzavreté.
 
 ## Čo doplniť pred právnou kontrolou a spustením
 

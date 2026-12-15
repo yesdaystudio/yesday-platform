@@ -26,9 +26,9 @@ Prístup dostanete [DOPLNIŤ overený spôsob a termín]. Používanie vyžaduje
 
 ## 4. Trvanie a zmena termínu
 
-Svadobný web a galéria v balíkoch, ktoré ju obsahujú, majú zostať dostupné 12 mesiacov po dátume svadby. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať 12 mesiacov od nového dátumu. Podľa nového termínu sa prepočítajú aj upozornenia pred skončením a následná 30-dňová lehota na stiahnutie obsahu. [DOPLNIŤ začiatok služby, presný výpočet konca, maximálne trvanie pred svadbou a zrušenie svadby.] Nejde o automaticky obnovované predplatné; prípadné predĺženie musí byť osobitne dohodnuté.
+Svadobný web a galéria v balíkoch, ktoré ju obsahujú, majú zostať dostupné 12 mesiacov po dátume svadby. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať 12 mesiacov od nového dátumu. Podľa nového termínu sa prepočítajú aj upozornenia pred skončením a následná 30-dňová lehota na stiahnutie obsahu. Dostupnosť trvá do konca výročného dňa v časovej zóne Europe/Bratislava; pri svadbe 29. februára pripadne výročie v nepriestupnom roku na 28. februára. [DOPLNIŤ začiatok služby, maximálne trvanie pred svadbou a zrušenie svadby.] Nejde o automaticky obnovované predplatné; prípadné predĺženie musí byť osobitne dohodnuté.
 
-Na skončenie vás upozorníme 30 a 7 dní vopred. Po vypnutí verejného webu a galérie zostane obsah ešte 30 dní na stiahnutie v súkromnej klientskej zóne. Potom svadobný obsah vymažeme. [DOPLNIŤ presný rozsah exportu a dobehnutie výmazu v zálohách.] **Interné: tieto procesy ešte nie sú implementované; nevydávať tento odsek za fungujúcu službu.**
+Na skončenie vás upozorníme 30 a 7 dní vopred. Po vypnutí verejného webu a galérie zostane obsah ešte 30 dní na stiahnutie v súkromnej klientskej zóne. Potom svadobný obsah vymažeme. [DOPLNIŤ presný rozsah exportu a dobehnutie výmazu v zálohách.] **Interné: prepočet termínov je nasadený; odosielanie upozornení, vypnutie, úplný archív a výmaz ešte nie sú implementované. Nevydávať celý tento odsek za fungujúcu službu.**
 
 ## 5. Obsah, prístupy a fotografie
 

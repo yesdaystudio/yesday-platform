@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import supabase from "../lib/supabase"
+import ServiceScheduleSummary from "./ServiceScheduleSummary"
 import { sortScheduleItemsChronologically, withDefaultScheduleItems } from "../lib/schedule"
 import {
   DRESSCODE_PALETTE_OPTIONS,
@@ -278,40 +279,22 @@ export default function ClientEditor({ slug: slugProp, onProjectSaved, demoData,
       return
     }
 
-    console.error("PROJECT DATA CREATED AT", "ClientEditor.handleSubmit -> const projectPayload")
-    console.error("PROJECT FORM VALUES", {
-      couple_display_name: projectForm.couple_display_name,
-      wedding_date: projectForm.wedding_date,
-      ceremony_time: projectForm.ceremony_time,
-      reception_time: projectForm.reception_time,
-      venue_name: projectForm.venue_name,
-      venue_address: projectForm.venue_address,
-      receptionVenueName,
-      receptionVenueAddress,
-    })
-    console.error("PROJECT DATA BEFORE UPDATE", projectPayload)
-    console.error("PROJECT SAVE PAYLOAD", projectPayload)
-    console.error("PROJECT SAVE TARGET", {
-      projectId: project?.id,
-      projectSlug: project?.slug,
-      routeSlug: slug,
-    })
-
     const { data: projectData, error } = await supabase
       .from("projects")
       .update(projectPayload)
       .eq("id", project.id)
+      .select("*")
+      .single()
 
     if (error) {
-      console.error("PROJECT SAVE ERROR MESSAGE", error?.message)
-      console.error("PROJECT SAVE ERROR DETAILS", error?.details)
-      console.error("PROJECT SAVE ERROR HINT", error?.hint)
-      console.error("PROJECT SAVE ERROR CODE", error?.code)
-      console.error("PROJECT SAVE PAYLOAD JSON", JSON.stringify(projectData, null, 2))
+      console.error("Project save failed:", error.code || "unknown")
       setError("Základné údaje sa nepodarilo uložiť.")
       setSaving(false)
       return
     }
+
+    // The returned row includes the canonical, atomically recalculated dates.
+    setProject(projectData)
 
     const { data: existingContent } = await supabase
       .from("website_content")
@@ -387,9 +370,8 @@ export default function ClientEditor({ slug: slugProp, onProjectSaved, demoData,
       }
     }
 
-    const updatedProject = { ...project, ...projectPayload }
-    setProject(updatedProject)
-    onProjectSaved?.(updatedProject)
+    setProject(projectData)
+    onProjectSaved?.(projectData)
     setScheduleForm(chronologicalScheduleForm)
     setMessage("Zmeny boli uložené.")
     setSaving(false)
@@ -459,6 +441,7 @@ export default function ClientEditor({ slug: slugProp, onProjectSaved, demoData,
 
         <InputField label="Mená páru" name="couple_display_name" value={projectForm.couple_display_name} onChange={handleProjectChange} />
         <InputField label="Dátum svadby" name="wedding_date" type="date" value={projectForm.wedding_date} onChange={handleProjectChange} />
+        <ServiceScheduleSummary weddingDate={projectForm.wedding_date} savedProject={project} demo={Boolean(demoData)} />
         <InputField label="Čas obradu" name="ceremony_time" type="time" value={projectForm.ceremony_time} onChange={handleProjectChange} />
         <InputField label="Čas oslavy" name="reception_time" type="time" value={projectForm.reception_time} onChange={handleProjectChange} />
         <InputField label="Miesto obradu" name="venue_name" value={projectForm.venue_name} onChange={handleProjectChange} />
