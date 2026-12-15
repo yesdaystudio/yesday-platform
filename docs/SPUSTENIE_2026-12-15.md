@@ -57,6 +57,8 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 | Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Vypnutie prístupov a súkromný export sú implementované; upozornenia a výmaz zostávajú otvorené. Externé fotografie sa neexportujú ani nemažú v YesDay. |
 | Návštevnosť a predaj | Analytika kliknutí a nákupného lievika zatiaľ nie je zapojená. Návrh merania a rozsahu: [MERANIE_PREDAJA.md](MERANIE_PREDAJA.md). Dôležité pred kampaňami, nepreukazuje právnu ani prevádzkovú pripravenosť. |
 | Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
-| Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Žiadny reálny e-mail ani platba neboli týmto krokom autorizované/vykonané. |
+| Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Neskôr boli osobitne schválené a poskytovateľom prijaté dve syntetické správy TEST na info.yesdaystudio@gmail.com; ich doručenie ešte nie je potvrdené. Platba ani ďalšie reálne e-maily neboli vykonané. |
 
 Schválené obchodné pravidlá ostávajú zachované: Essential/Signature = editor + technická pomoc; individuálna tvorba v Atelieri; web a odkaz na externý album 12 mesiacov po svadbe + 30 dní na súkromný export. Bezplatný presun svadby s prepočtom dostupnosti od nového dátumu je potvrdený. Zrušenie svadby, maximálny predstih a rozsah Atelieru ešte treba dohodnúť.
+
+Prevádzkový dohľad bol doplnený: [PREVADZKOVY_DOHĽAD.md](PREVADZKOVY_DOHĽAD.md). Externé alarmovanie a kontrola prvého riadneho behu zostávajú otvorené.
