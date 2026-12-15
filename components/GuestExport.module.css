@@ -1,0 +1,14 @@
+.panel { border:1px solid #dfd2c4; background:#fffdf9; color:#4a392d; }
+.panel summary { padding:17px 20px; cursor:pointer; font-size:14px; }
+.panel summary:focus-visible, .content button:focus-visible, .content input:focus-visible, .content select:focus-visible { outline:2px solid #836246; outline-offset:3px; }
+.content { display:grid; gap:15px; padding:4px 20px 20px; font-size:13px; line-height:1.6; }
+.content p { margin:0; max-width:760px; }
+.field { display:grid; gap:6px; max-width:400px; }
+.field select { width:100%; min-height:44px; padding:9px 12px; border:1px solid #d6c7b8; color:inherit; background:#fff; font:inherit; }
+.check { display:flex; align-items:center; gap:10px; }
+.check input { width:18px; height:18px; flex-shrink:0; accent-color:#836246; }
+.hint { color:#786553; font-size:12px; }
+.content button { justify-self:start; min-height:44px; padding:12px 20px; border:1px solid #71533d; background:#71533d; color:#fff; font:inherit; cursor:pointer; }
+.content button:disabled { opacity:.5; cursor:default; }
+.status:empty { display:none; }
+@media(max-width:480px) { .content button { width:100%; } }

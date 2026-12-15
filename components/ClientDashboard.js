@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import supabase from '../lib/supabase'
 import styles from './ClientDashboard.module.css'
+import GuestExport from './GuestExport'
 
 export default function ClientDashboard({ slug: slugProp, demoProject, demoResponses }) {
   const params = useParams()
@@ -369,6 +370,8 @@ export default function ClientDashboard({ slug: slugProp, demoProject, demoRespo
           <option value="allergies">S alergiami</option>
         </select>
       </section>
+
+      <GuestExport responses={filteredResponses} packageType={packageType} slug={project?.slug || slug} />
 
       {dashboardMessage ? <p style={dashboardMessageStyle}>{dashboardMessage}</p> : null}
 

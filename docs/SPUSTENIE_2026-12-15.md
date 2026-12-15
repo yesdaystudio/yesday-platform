@@ -1,0 +1,41 @@
+# Oficiálne spustenie YesDay — stav 15. 12. 2026
+
+Predaj ešte nie je otvorený. Tento záznam odlišuje hotovú implementáciu od neoverených účtov a právnych/účtovných rozhodnutí.
+
+## Predajca
+
+Diana potvrdila spoločnosť **ZWICK s. r. o., IČO 58034722**, a že je jej konateľkou. YesDay bude značka/produkt tejto spoločnosti; platby a doklady majú byť vedené na spoločnosť. Nie je požadovaná nová samostatná firma pre značku YesDay.
+
+Dostupné sekundárne prehľady uvádzajú sídlo Račianska 1519/63, 831 02 Bratislava – mestská časť Nové Mesto, register Mestského súdu Bratislava III, oddiel Sro, vložka 206509/B. **Úradný výpis sa v tejto kontrole nepodarilo načítať; adresu, zápis, spôsob konania a daňové údaje neoznačujeme za definitívne overené a nezverejňujeme ako finálnu identitu.** RÚZ API nevrátilo účtovnú jednotku; prázdny výsledok nie je dôkazom neexistencie firmy.
+
+Zoznam činností na eFirma a v používateľkou otvorenom prehľade Valida obsahuje počítačové služby a služby súvisiace s počítačovým spracovaním údajov; vydavateľskú činnosť, polygrafickú výrobu a knihárske práce. Podľa obsahového vymedzenia MV SR tieto oblasti zodpovedajú webovej službe/spracovaniu údajov a príprave tlačových podkladov. Ide o predbežné posúdenie aktuálneho rozsahu produktu, nie úradné rozhodnutie o oprávnení. Pri právnej revízii osobitne doriešiť používanie produktu/grafiky spoločnosťou; nevytvárať automatický predpoklad prevodu práv na základe rodinného vzťahu alebo funkcie konateľa.
+
+Zdroje:
+- https://efirma.sk/firma/zwick-sro-58034722
+- https://valida.sk/58034722
+- https://www.minv.sk/swift_data/source/verejna_sprava/zivnostenske_podnikanie_ozp2/Zoznam%20odporucanych%20oznaceni%20volnych%20zivnosti.pdf (body 37 a 39)
+- https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/513/20260817 (§ 133)
+
+## Dokončené v tomto kroku
+
+- Opätovne prešlo pôvodných 92 lokálnych automatických testov; bez platby, e-mailu a produkčných klientskych údajov.
+- Doplnený CSV export v časti Hostia: prehľad hostí, catering a pri Signature/Atelier aj ubytovanie a doprava.
+- Export rešpektuje aktuálny filter a vyhľadávanie. Catering/ubytovanie/doprava zahŕňajú iba potvrdenú účasť. Zoznam pre catering má jeden riadok na osobu vrátane počtom uvedených nepomenovaných členov rodiny. Ubytovanie a doprava majú riadok na skupinu.
+- Kontakty a alergie sú predvolene vypnuté. Catering kontakty neexportuje. Súbor používa iba výslovne vybrané polia; neobsahuje tokeny, databázové ID ani interné poznámky.
+- CSV má slovenskú diakritiku, UTF-8 BOM, úvodzovky a ochranu pred vzorcami z obsahu hosťa. Výstup sa tvorí lokálne z odpovedí už načítaných v oprávnenej klientskej zóne, bez nového verejného API.
+- Po doplnení exportu prešlo 100 automatických testov a produkčný build. V Safari bol stiahnutý syntetický CSV súbor a overený jeho obsah: 5 riadkov prehľadu, správna diakritika a vynechané kontakty/alergie; catering v UI obsahuje 4 potvrdených hostí.
+
+Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dňovú exportnú lehotu ani automatický výmaz. Retencia alergií zostáva samostatným otvoreným právnym/produktovým bodom.
+
+## Čo zostáva do skutočného predaja
+
+| Krok | Konkrétny výsledok |
+| --- | --- |
+| Identita a podpora | Overený výpis, daňové údaje, zákaznícky e-mail a reálna lehota odpovede; rovnaké údaje na webe, v dokumentoch, Stripe a dokladoch. |
+| VOP a osobné údaje | Dokončené pracovné návrhy, klasifikácia služby/PDF/Atelieru, alergie a rodinné RSVP, schválené retencie a dodávateľské podmienky. Samotné doplnenie IČO nestačí. |
+| Objednávka a doklady | Verzie prijatých dokumentov, správne vyhlásenia a uchovateľné potvrdenie; zvolený fakturačný postup, refundácie a opravy dokladov. |
+| Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Rozsah archívu galérie/textov ešte nie je hotový. |
+| Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
+| Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Žiadny reálny e-mail ani platba neboli týmto krokom autorizované/vykonané. |
+
+Schválené obchodné pravidlá ostávajú zachované: Essential/Signature = editor + technická pomoc; individuálna tvorba v Atelieri; web/galéria 12 mesiacov po svadbe + 30 dní na súkromný export. Presunutie/zrušenie svadby, maximálny predstih a rozsah Atelieru ešte treba dohodnúť.
