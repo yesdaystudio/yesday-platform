@@ -243,7 +243,6 @@ export default function AlternativeWeddingWebsite({
       </section>
 
       <section id="detaily" className="signatureWedding__places signatureWedding__section">
-        {variant === 'cathedral' ? <div className="cathedralPlacesCrest" aria-hidden="true" /> : null}
         <article>
           <p className="signatureWedding__eyebrow">Obrad</p>
           <strong>{ceremonyTime}</strong>

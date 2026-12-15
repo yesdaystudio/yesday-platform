@@ -87,7 +87,6 @@
 }
 
 /* Coordinated editorial details below the opening scene. */
-.cathedralPlacesCrest { grid-column:1 / -1; width:min(100%,285px); aspect-ratio:3 / 2; margin:-12px auto 26px; background:url('/templates/cathedral/ceremony-rings-engraving.webp') center / contain no-repeat; mix-blend-mode:multiply; }
 .signatureWedding--cathedral .signatureWedding__story { border-top:0; }
 .signatureWedding--cathedral .signatureWedding__menu > div:first-child { align-self:center; }
 .signatureWedding--cathedral .signatureWedding__details { position:relative; }
@@ -96,7 +95,6 @@
 .signatureWedding--cathedral .signatureWedding__rsvp { background:#faf7f0; }
 .cathedralClosingCrest { width:min(100%,440px); aspect-ratio:2.45 / 1; margin:0 auto 36px; background:url('/templates/cathedral/qr-top-v4.webp') center top / 100% auto no-repeat; mask-image:linear-gradient(#000 88%,transparent); }
 @media(max-width:760px) {
- .cathedralPlacesCrest { width:235px; margin:0 auto 25px; }
  .signatureWedding--cathedral .signatureWedding__places { row-gap:25px; }
  .signatureWedding--cathedral .signatureWedding__menu > div:first-child { text-align:center; }
  .cathedralClosingCrest { max-width:310px; margin-bottom:28px; }
