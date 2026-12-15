@@ -42,7 +42,12 @@
 .signatureWedding--cathedral .signatureWedding__timeline time { text-align:right; font-size:13px; color:#587492; }
 .signatureWedding--cathedral .signatureWedding__timeline h3 { font-size:31px; margin:-6px 0 8px; overflow-wrap:anywhere; }
 .signatureWedding--cathedral .signatureWedding__timeline p { line-height:1.6; overflow-wrap:anywhere; }
-.signatureWedding--cathedral .signatureWedding__menu { position:relative; width:100%; padding:100px max(28px,calc((100vw - 1000px)/2)); color:var(--signature-ink); background:#e7edf1; gap:65px; border-top:1px solid var(--signature-line); border-bottom:1px solid var(--signature-line); }
+.signatureWedding--cathedral .signatureWedding__menu { position:relative; width:100%; padding:100px max(28px,calc((100vw - 1000px)/2)); color:var(--signature-ink); background:
+ radial-gradient(ellipse at 18% 25%,#d1e0ee80,transparent 52%),
+ radial-gradient(ellipse at 77% 65%,#eed6cf70,transparent 48%),
+ radial-gradient(ellipse at 55% 90%,#eadbbd60,transparent 50%),
+ linear-gradient(118deg,transparent 12%,#b4cde333 22%,#ffffff80 30%,transparent 40%,#dcc2d02b 55%,#ffffff90 63%,#e9d8b333 73%,transparent 86%),
+ #f7f5ef; gap:65px; border-top:1px solid var(--signature-line); border-bottom:1px solid var(--signature-line); }
 .signatureWedding--cathedral .signatureWedding__menu .signatureWedding__eyebrow, .signatureWedding--cathedral .signatureWedding__menuCourse p:first-child { color:#587492; }
 .signatureWedding--cathedral .signatureWedding__menuCourse p { color:var(--signature-ink); }
 .signatureWedding--cathedral .signatureWedding__details h2 { font-size:38px; }
@@ -85,7 +90,6 @@
 .cathedralPlacesCrest { grid-column:1 / -1; width:min(100%,285px); aspect-ratio:3 / 2; margin:-12px auto 26px; background:url('/templates/cathedral/ceremony-rings-engraving.webp') center / contain no-repeat; mix-blend-mode:multiply; }
 .signatureWedding--cathedral .signatureWedding__story { border-top:0; }
 .signatureWedding--cathedral .signatureWedding__menu > div:first-child { align-self:center; }
-.cathedralMenuEngraving { width:min(100%,350px); aspect-ratio:3 / 2; margin:35px 0 0; background:url('/templates/cathedral/menu-coupes-engraving.webp') center / contain no-repeat; mix-blend-mode:multiply; }
 .signatureWedding--cathedral .signatureWedding__details { position:relative; }
 .signatureWedding--cathedral .signatureWedding__details::before { content:''; position:absolute; z-index:0; inset:30px -50px; pointer-events:none; background:radial-gradient(ellipse at 10% 55%,#adc4d62b,transparent 55%),radial-gradient(ellipse at 85% 70%,#dbbdb02b,transparent 55%); }
 .signatureWedding--cathedral .signatureWedding__details article { position:relative; z-index:1; }
@@ -94,7 +98,6 @@
 @media(max-width:760px) {
  .cathedralPlacesCrest { width:235px; margin:0 auto 25px; }
  .signatureWedding--cathedral .signatureWedding__places { row-gap:25px; }
- .cathedralMenuEngraving { width:250px; max-width:100%; margin:28px auto 35px; }
  .signatureWedding--cathedral .signatureWedding__menu > div:first-child { text-align:center; }
  .cathedralClosingCrest { max-width:310px; margin-bottom:28px; }
  .signatureWedding--cathedral .signatureWedding__details::before { inset:20px -20px; }

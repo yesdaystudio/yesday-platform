@@ -300,7 +300,6 @@ export default function AlternativeWeddingWebsite({
         <div>
           <p className="signatureWedding__eyebrow">Pri spoločnom stole</p>
           <h2>Slávnostné menu</h2>
-          {variant === 'cathedral' ? <div className="cathedralMenuEngraving" aria-hidden="true" /> : null}
         </div>
         <div className="signatureWedding__menuCopy">
           {visibleMenuSections.map((item) => (
