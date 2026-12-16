@@ -16,7 +16,7 @@ export async function POST(request) {
 
   try {
     const result = await completeCheckoutFromSessionId(body?.session_id)
-    return Response.json(result, { status: result.expired ? 410 : result.ready ? 200 : 202, headers })
+    return Response.json(result, { status: (result.expired || result.retired) ? 410 : result.ready ? 200 : 202, headers })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Checkout completion failed'
 

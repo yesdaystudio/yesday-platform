@@ -31,8 +31,8 @@ Fyzický výmaz, retencia v zálohách, právne schválenie dokumentov, fakturá
 
 ## Schválená skúška 15. 12. 2026
 
-Diana výslovne povolila dve správy na info.yesdaystudio@gmail.com. Obe odoslania poskytovateľ prijal: variant 30 dní aj 7 dní, predmet začína TEST a telo vysvetľuje syntetické dátumy a ilustračný odkaz. Kľúč nemá oprávnenie na čítanie stavov správ, preto doručenie do schránky/spamu ešte nepotvrdzujeme.
+Diana výslovne povolila dve správy na info.yesdaystudio@gmail.com. Obe odoslania poskytovateľ prijal: variant 30 dní aj 7 dní, predmet začína TEST a telo vysvetľuje syntetické dátumy a ilustračný odkaz. Kľúč nemá oprávnenie na čítanie stavov správ. Diana následne v konverzácii potvrdila prijatie testovacieho e-mailu.
 
 Vercel nepovoľuje export citlivých produkčných premenných. Automatické schvaľovanie zamietlo návrh buildového odosielania ako opakovane použiteľný mechanizmus; taká zmena nebola vykonaná. Bezpečnejšia vykonaná alternatíva: izolované nasadenie bez aliasovania hlavnej domény a bez cronov, explicitné POST spustenie iba dvoch pevných správ s náhodným jednorazovým tokenom, dátumovým obmedzením a provider deduplikáciou. Kľúče zostali v produkčnom prostredí. Po skúške bolo nasadenie aj token odstránené; testovací endpoint nie je v hlavnom repozitári ani na hlavnej doméne.
 
-Zákaznícke automatické upozornenia zostávajú vypnuté do kontroly schránky, prvého riadneho denného behu a nastavenia externého alarmovania. Technický dohľad je v [PREVADZKOVY_DOHĽAD.md](PREVADZKOVY_DOHĽAD.md).
+Zákaznícke automatické upozornenia zostávajú vypnuté do dokončenia externého alarmovania a prevádzkovej aktivácie; prijatie testovacej správy aj prvý riadny denný beh už boli potvrdené. Technický dohľad je v [PREVADZKOVY_DOHĽAD.md](PREVADZKOVY_DOHĽAD.md).

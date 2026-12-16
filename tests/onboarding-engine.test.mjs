@@ -121,3 +121,10 @@ test('slugs already accepted by checkout remain compatible and bounded',()=>{
  assert.equal(validateOnboardingPayload({...PAYLOAD,slug:'anna--adam-'}).slug,'anna--adam-')
  assert.throws(()=>validateOnboardingPayload({...PAYLOAD,slug:'a'.repeat(81)}))
 })
+
+test('retired order replay cannot provision identity, restore content or send any email',async()=>{
+ let claims=0,effects=0
+ const effect=async()=>{effects++;throw new Error('Must not run')}
+ const run=createOnboardingEngine({db:{rpc:async name=>{assert.equal(name,'claim_paid_onboarding');claims++;return {data:{state:'retired'}}}},prepareAccess:effect,sendEmail:effect,notifyOwner:effect,emailConfigured:()=>true})
+ assert.deepEqual(await run(PAYLOAD),{retired:true});assert.equal(claims,1);assert.equal(effects,0)
+})

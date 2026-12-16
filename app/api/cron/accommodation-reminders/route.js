@@ -1,3 +1,4 @@
+import {runScheduledServicePurge} from '../../../../lib/service/purge'
 import {runScheduledServiceNotices} from '../../../../lib/service/notices'
 import {runAccommodationReminders} from '../../../../lib/accommodation/reminders'
 import {getSupabaseAdmin} from '../../../../lib/supabaseAdmin'
@@ -10,4 +11,5 @@ export const GET=createMaintenanceHandler({
  secret:process.env.CRON_SECRET,
  runAccommodation:()=>runAccommodationReminders({now:new Date(),siteUrl:process.env.NEXT_PUBLIC_SITE_URL}),
  runNotices:runScheduledServiceNotices,
+ runPurge:runScheduledServicePurge,
 })

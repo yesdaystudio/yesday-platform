@@ -7,7 +7,7 @@ import ClientOverview from "../../../components/ClientOverview"
 import ClientDashboard from "../../../components/ClientDashboard"
 import ClientAccommodation from "../../../components/ClientAccommodation"
 import ClientArchive from "../../../components/ClientArchive"
-import {servicePhase} from "../../../lib/serviceAccess.mjs"
+import {servicePhase,hasPaidService} from "../../../lib/serviceAccess.mjs"
 import ClientGallery from "../../../components/ClientGallery"
 import DianaStationerySet from "../../../components/DianaStationerySet"
 import ChloeStationerySet from "../../../components/ChloeStationerySet"
@@ -187,10 +187,10 @@ export default function ClientZonePage() {
               )}
 </>
   }
-  const phase=servicePhase(project,clock)
+  const phase=hasPaidService(project) ? servicePhase(project,clock) : 'ended'
   if(!loading && !accessDenied && phase !== 'active') return <main className={styles.page}><section className={styles.shell}>
     <div className={styles.header}><h1 style={titleStyle}>Vaša svadba v YesDay</h1><button onClick={handleLogout} style={logoutButtonStyle}>Odhlásiť sa</button></div>
-    <section className={styles.content}>{phase === 'export' ? <ClientArchive slug={slug} project={project}>{renderStationery()}</ClientArchive> : <><h2>Dostupnosť služby sa skončila</h2><p>Lehota na stiahnutie svadobného obsahu už uplynula. Ak potrebujete pomoc, napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>.</p></>}</section>
+    <section className={styles.content}>{phase === 'export' ? <ClientArchive slug={slug} project={project}>{renderStationery()}</ClientArchive> : <><h2>{project?.service_purged_at ? "Svadobný obsah bol vymazaný" : "Dostupnosť služby sa skončila"}</h2><p>Lehota na stiahnutie svadobného obsahu už uplynula. Ak potrebujete pomoc, napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>.</p></>}</section>
   </section></main>
 
   if (loading) {

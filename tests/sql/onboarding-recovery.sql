@@ -1,3 +1,5 @@
+-- Self-contained rollback-only test. No production fixture may survive.
+begin;
 -- Rollback-only tests. Apply the migration first, or prepend its body in the same transaction.
 create temporary table onboarding_checks(name text,passed boolean);
 create or replace function pg_temp.check_onboarding(ok boolean,label text) returns void language plpgsql as $$ begin insert into onboarding_checks values(label,coalesce(ok,false)); if not coalesce(ok,false) then raise exception 'FAILED: %',label; end if; end $$;
@@ -78,3 +80,5 @@ begin
  perform pg_temp.check_onboarding(not has_function_privilege('authenticated','public.prepare_paid_onboarding(uuid,uuid,uuid,text,jsonb)','execute'),'customer cannot provision project');
 end $$;
 select json_build_object('checks',count(*),'passed',bool_and(passed),'results',json_agg(row_to_json(t))) from onboarding_checks t;
+
+rollback;

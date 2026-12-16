@@ -24,6 +24,8 @@ export default function CheckoutSuccessStatus({ sessionId }) {
 
         if (response.ok && data.ready) {
           setState({ status: 'ready', ...data })
+        } else if (data.retired) {
+          setState({status:'retired'})
         } else if (response.status === 410 && data.expired) {
           setState({ status: 'expired' })
         } else if (response.status === 202) {
@@ -58,6 +60,8 @@ export default function CheckoutSuccessStatus({ sessionId }) {
       {!state.polling ? <><button type="button" onClick={retry} style={buttonStyle}>Znovu overiť objednávku</button><p style={{ ...bodyStyle, marginTop: '18px' }}>Ak príprava trvá dlhšie, <a href="mailto:info.yesdaystudio@gmail.com">napíšte podpore</a>. Novú objednávku nepotrebujete.</p></> : null}
     </>
   }
+
+  if(state.status === 'retired') return <p style={bodyStyle}>Táto objednávka už bola ukončená a jej svadobný obsah vymazaný. Ak potrebujete pomoc alebo doklad k nákupu, napíšte na <a href="mailto:info.yesdaystudio@gmail.com">info.yesdaystudio@gmail.com</a>. Novú platbu neopakujte.</p>
 
   if (state.status === 'expired') {
     return <><p style={bodyStyle}>Platobný odkaz vypršal. Ak vám platba nebola strhnutá, môžete sa vrátiť k výberu balíka. Ak bola strhnutá, platbu neopakujte a napíšte podpore.</p><Link href="/#cennik" style={secondaryButtonStyle}>Späť na balíky</Link></>

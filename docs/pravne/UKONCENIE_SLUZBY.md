@@ -1,53 +1,40 @@
-# Ukončenie služby a uchovávanie — schválené obchodné pravidlá
+# Ukončenie služby a uchovávanie — pracovný stav 16. 12. 2026
 
-Potvrdené používateľkou 6. 11. 2026; pravidlo presunutia svadby doplnené po potvrdení 15. 12. 2026. **Pravidlá sú schválené. Automatický prepočet a verzovaný plán termínov sú nasadené od 15. 12. 2026; odosielanie upozornení, vynucovanie skončenia, úplný archív a výmaz ešte nie sú hotové.** Tento dokument nezavádza automatické mazanie ani odosielanie e-mailov.
+Obchodné pravidlá nižšie schválila Diana. Dokument je interný podklad pre právnu kontrolu; nesmie sa zverejniť ako hotová zmluva, kým nebudú dokončené otvorené procesy a retencie.
 
-## Dohodnutý priebeh
+## Dohodnuté pravidlá
 
-1. Verejný web a galéria sú dostupné 12 mesiacov po svadbe.
-2. Majiteľ dostane upozornenie 30 a 7 dní pred skončením.
-3. Po skončení sa verejný web aj galéria vypnú. V súkromnej klientskej zóne zostáva ďalších 30 dní možnosť stiahnuť obsah.
-4. Po tejto lehote sa svadobný obsah vymaže.
+1. Svadobný web a jeho odkaz na externý album sú dostupné 12 mesiacov po svadbe. Dostupnosť fotografií v externom albume riadi pár a jeho poskytovateľ.
+2. Upozornenia pred skončením: 30 a 7 dní.
+3. Po skončení verejného webu nasleduje 30 dní súkromného prístupu iba na čítanie/export.
+4. Potom sa odstráni svadobný obsah. Účet, platobné referencie a potrebná minimálna evidencia majú samostatné retenčné pravidlá.
+5. Presun svadby je bez príplatku; dátumy sa prepočítajú od nového termínu. Nebol schválený poplatok ani limit počtu presunov. Maximálny predstih nákupu a zrušenie svadby zostávajú otvorené obchodné body.
 
-## Presunutie svadby — potvrdené 15. 12. 2026
+Termín zahŕňa celý posledný deň v Europe/Bratislava. Dvanásť mesiacov je kalendárny rok; 29. február sa v nepriestupnom roku zmení na 28. februára. Chýbajúci dátum nesmie vytvoriť náhradnú lehotu na výmaz.
 
-- Zmena dátumu svadby je bez príplatku.
-- Dostupnosť webu a galérie je 12 mesiacov od nového dátumu svadby.
-- Podľa nového konca sa prepočítajú upozornenia 30 a 7 dní vopred aj následná 30-dňová lehota súkromného exportu.
-- Toto rozhodnutie neurčuje poplatok, limit počtu presunov ani maximálny predstih nákupu; nevkladať také obmedzenia bez ďalšieho rozhodnutia.
-- Automatický prepočet je implementovaný databázovým triggerom: uloženie dátumu atómovo aktualizuje termíny, zvýši verziu, uloží audit a zneplatní staré plánované udalosti. Editor zobrazuje nové termíny a po uložení použije autoritatívny výsledok databázy. Samotné odosielanie upozornení, vynucovanie skončenia a výmaz tým ešte nevznikli. Podrobnosti: `../SERVICE_SCHEDULE.md`.
+## Čo už funguje a čo čaká na aktiváciu
 
-### Návrh zákazníckeho textu po implementácii
+| Proces | Stav |
+| --- | --- |
+| Výpočet a verzovanie dátumov | Nasadené; databázový trigger, história a editor. |
+| Skončenie verejného prístupu a zápisov | Nasadené pre web, oba RSVP, osobné pozvánky, galériu a klientské zápisy. |
+| Súkromný export | Nasadené počas 30 dní: TXT/JSON s textami a programom, PDF tlačoviny a CSV prehľady hostí. |
+| Upozornenia | Pripravené, testovací e-mail prijatý; automatické rozosielanie ešte vypnuté do dokončenia prevádzkovej aktivácie. |
+| Výmaz obsahu | Implementovaný a otestovaný na syntetických údajoch; vypnutý aplikačnou aj databázovou bránou. Chýba skutočná skúška obnovy a potvrdenie retencií. |
+| Zálohy a návrat vymazaných údajov po obnove | Postup pripravený, skutočná obnova a nezávislá evidencia výmazov ešte neoverené. |
 
-Váš svadobný web a galéria, ak ju balík obsahuje, zostanú dostupné 12 mesiacov po svadbe. Pri presunutí svadby môžete dátum zmeniť bez príplatku; dostupnosť webu a galérie sa bude počítať od nového dátumu. Na koniec dostupnosti vás upozorníme e-mailom 30 a 7 dní vopred. Potom verejný web a galériu vypneme. Nasledujúcich 30 dní si budete môcť svoj obsah stiahnuť zo súkromnej klientskej zóny. Po tejto lehote svadobný obsah vymažeme. Uchovávanie účtovných dokladov a ďalších údajov, ktoré musíme alebo oprávnene potrebujeme uchovať osobitne, sa riadi dokumentom Ochrana osobných údajov.
+## Rozsah exportu a výmazu
 
-[DOPLNIŤ rozsah exportu a informáciu o dobe dobehnutia záloh. Termín sa počíta do konca výročného dňa v Europe/Bratislava; 29. február sa v nasledujúcom nepriestupnom roku zmení na 28. február. Nepublikovať, kým proces nefunguje.]
+Samostatný funkčný offline svadobný web nie je požadovanou funkciou. Fotografie sú vo vlastnom albume páru, YesDay ich neukladá, neexportuje ani nemaže. Kontakty a alergie sa do CSV pridajú iba po výbere vlastníkom; skoršia retencia údajov hostí sa musí posúdiť samostatne.
 
-## Rozsah produktu — upresnené Dianou 15. 12. 2026
+Výmaz zahŕňa texty, program, RSVP, ubytovanie a správy, osobné pozvánky/tokeny, staršie skupiny hostí, odkaz na album a pracovné kópie údajov. Projekt a onboarding sa minimalizujú. Uchovanie minimálnej účtovnej/prevádzkovej evidencie nie je plošným súhlasom uchovávať celú svadbu.
 
-Samostatné stiahnutie funkčného svadobného webu na pamiatku nie je požadovanou funkciou. Nesľubovať offline kópiu HTML webu ani jeho prevádzkovanie po skončení dostupnosti. Stiahnuteľné tlačoviny a prehľady hostí zostávajú súčasťou produktu; dokončenie exportu fotografií a presný rozsah exportu vlastných dát sa tým nerušia.
+Staré adresy sa rezervujú v hashovej forme, aby pôvodný QR neotváral cudziu svadbu. Neskoré potvrdenie starej platby nesmie znovu vytvoriť vymazaný obsah alebo poslať prístup. Iný aktívny projekt toho istého účtu zostáva použiteľný. Chyba v čiastkovom kroku vracia celú databázovú transakciu späť.
 
-## Technické akceptačné podmienky
+## Čo ešte uzavrieť pred publikovaním
 
-- Jednotný koniec služby v časovej zóne Europe/Bratislava, kalendárne mesiace, definovaný prípad 29. februára. V UI zobraziť konkrétny dátum a čas; otestovať hranice a zmenu letného času.
-- Uložená a auditovateľná lehota. Dátum nesmie chýbať; pri nejasnom historickom projekte nič automaticky nemažte.
-- Zmena dátumu musí v jednej bezpečnej operácii prepočítať koniec dostupnosti a exportnú lehotu podľa schváleného pravidla. Uložiť audit zmeny; staré čakajúce upozornenia a výmazové úlohy nesmú byť po zmene vykonané pre pôvodný termín. Max. predstih nákupu je ešte otvorený; nevymýšľať dodatočný limit počtu bezplatných presunov. Otestovať presun pred aj po odoslaní upozornenia, súbeh s cron úlohou a zmenu na skorší dátum. Nejasný historický projekt alebo sporný stav nesmie spustiť okamžitý automatický výmaz.
-- Rovnaká kontrola expirácie na verejnom webe, API, oboch RSVP, galérii, nahrávaní, personalizovaných pozvánkach a plánovaných e-mailoch. Nestačí len skryť homepage.
-- E-maily sa evidujú ako samostatné doručenia a neopakujú sa pri retry cronu. Výpadok jedného odoslania nesmie preskočiť bezpečný proces ani vymazať údaje bez diagnostiky. Reálne testovacie odoslanie osobitne autorizovať.
-- Po skončení je klientsky projekt len na čítanie/export; žiadne nové verejné odpovede, nahrávanie ani svadobné pripomienky. Účet s iným aktívnym projektom zostáva funkčný.
-- Export musí byť oprávnenému majiteľovi skutočne dostupný: texty a program, stiahnuteľné tlačoviny, webové fotografie a podľa právne schválenej retencie údaje hostí. Nesľubovať offline funkčný web ani originálne fotky. Obsah exportu uzavrieť pred publikovaním.
-- Výmaz najprv fyzicky odstráni súbory galérie zo storage, až potom ich metadáta. Opakovateľná úloha po čiastočnej chybe, bezpečný záznam výsledku bez obsahu hostí, kontrola nulových zvyškov.
-- Platobná/účtovná evidencia má oddelenú retenciu a minimálne identifikátory; nesmie sa slepo zmazať s celým projektom. Rovnako právne odôvodnené otvorené spory. Zálohy majú zdokumentovaný cyklus; obnova nesmie znovu sprístupniť už zmazaný obsah.
-- Pred prvým ostrým výmazom skúška na syntetických projektoch a kontrola rozsahu, prístupov, exportu, súbehu a obnovy. Nepoužiť reálne zákaznícke dáta ako test.
+Skutočnú obnovu, provider zálohy/logy, nezávislú výmazovú evidenciu, retenciu účtu a platobných záznamov, skoršiu retenciu RSVP a zdravotných údajov, spory a právne holdy. Dvanásť mesiacov dostupnosti nie je univerzálny právny základ pre uchovanie všetkých údajov hostí po celý rok.
 
-## Čo toto rozhodnutie nevyriešilo
+Historický alebo nejasný projekt sa automaticky nezapája. Pri chýbajúcich upozorneniach, rozpracovanom odosielaní alebo historickom súbore sa výmaz zastaví na kontrolu; nič sa nemaže iba podľa zastaraného ID úlohy.
 
-Skoršiu retenciu alergií/RSVP, zrušenie svadby, prípadné predĺženie nad rámec presunu termínu, maximálny predstih nákupu, účtovné lehoty, provider logy a zálohy. Neinterpretovať 12 mesiacov ako právny dôvod uchovávať všetky údaje hostí počas celej doby.
-
-## Zmena modelu galérie – 15. 12. 2026
-
-Na žiadosť majiteľky sa nové fotografie neukladajú v YesDay. Pár vloží odkaz na vlastný externý album. Uvedené lehoty dostupnosti platia pre web a jeho odkaz, nie pre fotografie u externého poskytovateľa. Skrytie či výmaz odkazu neruší externý album. Predchádzajúce úlohy exportu a zálohovania nových fotografií v YesDay sú tým nahradené; kontrola prípadných historických súborov zostáva samostatnou úlohou.
-
-## Stav vynucovania lehoty – 15. 12. 2026
-
-Doplnené skončenie verejného prístupu a zápisov podľa uložených hraníc; počas nasledujúcich 30 dní súkromný režim na čítanie s JSON exportom textov/programu, CSV prehľadmi hostí a existujúcimi PDF tlačovinami. Po exportnej lehote sa súkromný obsah už nesprístupní. Automatické upozornenia a fyzický výmaz stále nie sú hotové; nevydávať ich za dokončené. Účtovná a právna retencia sa týmto nemení.
+Technické podklady: [SERVICE_SCHEDULE.md](../SERVICE_SCHEDULE.md), [SERVICE_ACCESS.md](../SERVICE_ACCESS.md), [SERVICE_NOTICES.md](../SERVICE_NOTICES.md), [SERVICE_PURGE.md](../SERVICE_PURGE.md), [OBNOVA_ZALOH.md](../OBNOVA_ZALOH.md).

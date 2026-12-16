@@ -43,7 +43,7 @@ async function loadInvitation(token) {
 
   const { data: project, error: projectError } = await supabaseAdmin
     .from('projects')
-    .select('slug, couple_display_name, package_type, project_status, payment_status, service_ends_at, service_export_ends_at')
+    .select('slug, couple_display_name, package_type, project_status, payment_status, service_ends_at, service_export_ends_at,service_purged_at')
     .eq('id', invitation.project_id)
     .maybeSingle()
 

@@ -57,8 +57,17 @@ Tento CSV export nie je kompletný archív svadby a sám osebe nezavádza 30-dň
 | Koniec služby | Upozornenia 30/7 dní, vypnutie 12 mesiacov po svadbe, 30 dní súkromného exportu a následný bezpečný výmaz. Vypnutie prístupov a súkromný export sú implementované; upozornenia a výmaz zostávajú otvorené. Externé fotografie sa neexportujú ani nemažú v YesDay. |
 | Návštevnosť a predaj | Implementácia merania je pripravená, ale zber zostáva vypnutý. Chýba firemný PostHog EU účet, živé overenie, dashboard a právne nastavenie. Návrh merania a rozsahu: [MERANIE_PREDAJA.md](MERANIE_PREDAJA.md). Dôležité pred kampaňami, nepreukazuje právnu ani prevádzkovú pripravenosť. |
 | Prevádzka | Komerčný hosting, DNS a skutočné doručovanie, monitoring, obnova zálohy. Aktuálne nastavenia poskytovateľských účtov neboli v tomto kroku overované ani menené. |
-| Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Neskôr boli osobitne schválené a poskytovateľom prijaté dve syntetické správy TEST na info.yesdaystudio@gmail.com; ich doručenie ešte nie je potvrdené. Platba ani ďalšie reálne e-maily neboli vykonané. |
+| Záverečná skúška | Stripe test objednávka → prístup → doklad → funkcie správneho balíka → refundácia; skutočné doručenie na vopred dohodnutú schránku. Neskôr boli osobitne schválené a poskytovateľom prijaté dve syntetické správy TEST na info.yesdaystudio@gmail.com; Diana následne potvrdila prijatie testovacieho e-mailu. Platba ani ďalšie reálne e-maily neboli vykonané. |
 
 Schválené obchodné pravidlá ostávajú zachované: Essential/Signature = editor + technická pomoc; individuálna tvorba v Atelieri; web a odkaz na externý album 12 mesiacov po svadbe + 30 dní na súkromný export. Bezplatný presun svadby s prepočtom dostupnosti od nového dátumu je potvrdený. Zrušenie svadby, maximálny predstih a rozsah Atelieru ešte treba dohodnúť.
 
 Prevádzkový dohľad bol doplnený: [PREVADZKOVY_DOHĽAD.md](PREVADZKOVY_DOHĽAD.md). Externé alarmovanie a kontrola prvého riadneho behu zostávajú otvorené.
+
+
+## Aktualizácia 16. 12. 2026
+
+- Prvý riadny denný beh monitoringu o 08:03 UTC (09:03 Bratislava) skončil succeeded. Po oprave a vyčistení vlastnej syntetickej SQL fixture sú všetky aktuálne prevádzkové počty problémov nulové. Externý alarm ešte nie je zapojený.
+- Výmaz obsahu je pripravený a overený; globálne vypnutý a bez spätného zapojenia existujúcich projektov. Obnova skutočnej zálohy a konečné retencie zostávajú otvorené: [SERVICE_PURGE.md](SERVICE_PURGE.md), [OBNOVA_ZALOH.md](OBNOVA_ZALOH.md).
+- Prihlásenie uprednostňuje inú aktívnu svadbu pred vyradenou. Vyradenú objednávku neskorý webhook nereaktivuje.
+- API metadáta Vercel tímu potvrdili hostingový plán Hobby. Pred komerčným použitím treba prejsť na vhodný komerčný plán; zmena ani nákup sa nevykonali. Aktuálne Vercel Terms §4 obmedzujú Hobby na personal/non-commercial use: https://vercel.com/legal/terms. Parametre a cenu pri prípadnom nákupe znova overiť.
+- Objednávkový formulár ešte nemá finálny schválený právny tok ani evidenciu verzií prijatých dokumentov. Nebol doplnený predčasný plošný súhlas so stratou práva na odstúpenie. Klasifikácia dlhodobej digitálnej služby/PDF/Atelieru a schválenie textov zostávajú otvorené.

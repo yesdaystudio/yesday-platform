@@ -9,3 +9,7 @@ Chránený GET `/api/internal/health` poskytuje iba súhrnné počty: chýbajúc
 Prvý riadny denný beh sa ešte musí skontrolovať. Živý cron nebol ručne spustený: skúška dvoch servisných správ neoprávňuje posielať ďalšie existujúce ubytovacie e-maily. Externé upozorňovanie obsluhe a sledovanie výpadku celého hostingu ešte nie sú nakonfigurované. Samotný endpoint neposiela alarm Dianе.
 
 Overenie: 131 lokálnych automatických testov a produkčný build prešli. Sedem databázových kontrol v rollback transakcii overilo históriu, prerušený beh, čistenie technických záznamov a zákaz prístupu klientov. Migrácia `20261215000400_maintenance_monitoring.sql`.
+
+## Overenie 16. 12. 2026
+
+Prvý riadny beh prešiel o 08:03 UTC, trval približne 2,5 s. Zistená stará syntetická skúšobná úloha bola dohľadaná, bezpečne vyčistená a jej test opravený; následný prehľad nemá žiadne aktívne upozornenie. To nenahrádza externé alarmovanie. Nový výmazový worker je v dennom orchestrátore pripravený, ale oboma globálnymi bránami stále vypnutý.

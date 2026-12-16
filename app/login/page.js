@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import {preferredClientProject} from "../../lib/clientProject.mjs"
 import supabase from "../../lib/supabase"
 
 export default function LoginPage() {
@@ -36,9 +37,9 @@ export default function LoginPage() {
 
       const { data: ownedProjects, error: projectError } = await supabase
         .from("projects")
-        .select("slug")
+        .select("slug,created_at,payment_status,project_status,service_ends_at,service_export_ends_at,service_purged_at")
         .eq("owner_user_id", userId)
-        .limit(1)
+
 
       if (projectError) {
         setError("Prihlásenie prebehlo, ale nepodarilo sa načítať projekt.")
@@ -46,7 +47,7 @@ export default function LoginPage() {
         return
       }
 
-      const ownedProject = ownedProjects?.[0]
+      const ownedProject = preferredClientProject(ownedProjects)
 
       if (!ownedProject?.slug) {
         setMessage("Prihlásenie úspešné, ale k účtu zatiaľ nie je priradený žiadny projekt.")
